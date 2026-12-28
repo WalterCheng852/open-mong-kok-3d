@@ -382,7 +382,7 @@ function createGroundAndRoads(data) {
   const joint = min(min(fract(along), fract(along).oneMinus()).mul(.2), min(fract(brick.y), fract(brick.y).oneMinus()).mul(.1));
   const blur = max(fwidth(positionWorld.x), fwidth(positionWorld.z));
   const blocks = mix(vec3(.09, .085, .08), blockColour, smoothstep(.004, blur.mul(.5).add(.008), joint));
-  const slabs = mix(blocks, vec3(.19, .17, .157), smoothstep(.03, .09, blur)).mul(PAVING_TINT).mul(grain.mul(1.1)).mul(stones.mul(.3).add(.86));
+  const slabs = mix(blocks, vec3(.160, .141, .130).mul(rand(floor(positionWorld.xz.div(vec2(.8, .4)))).sub(.5).mul(smoothstep(.12, .3, blur).oneMinus()).mul(.22).add(1)), smoothstep(.035, .11, blur)).mul(PAVING_TINT).mul(grain.mul(1.1)).mul(stones.mul(.3).add(.86));
   // Asphalt: neutral grey with fine aggregate (faded out before it can shimmer), broad resurfacing patches and the
   // darker, smoother wheel tracks worn into every lane (lane centre +-0.5-1.1 m, from the ribbon's lateral uv).
   const laneWidth = attribute('lane', 'vec2').x.div(max(n, 1));
@@ -403,9 +403,8 @@ function createGroundAndRoads(data) {
   const roadMaterial = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide, depthWrite: false });
   const roughness = mix(mix(.65, .78, night), mix(.12, .48, night), puddle.mul(wet));
   roadMaterial.colorNode = mix(slabs, asphalt, drivable);
-  // Closely spaced street lamps leave no dark road: a photo of this junction at 10 pm shows warm light from kerb to kerb.
-  const lampLit = vec3(1.0, .66, .34).mul(night);
-  roadMaterial.emissiveNode = roadMaterial.colorNode.mul(lampLit).mul(.5);
+  // Shop windows and signs keep a little light on every road; the street lamps themselves are in lamp-light.js.
+  roadMaterial.emissiveNode = roadMaterial.colorNode.mul(vec3(1, .8, .6)).mul(night).mul(.05);
   roadMaterial.roughnessNode = mix(.94, roughness, drivable);
 
   const field = buildStreetSurfaceField(fieldPos, fieldQuads);

@@ -1,22 +1,26 @@
 // Solid space for the drone. The photo models give their CPU geometry back once they are on the GPU, so each cell is
-// sampled into one-metre voxels at the moment it joins the scene. Voxels are kept: a cell that streams out and comes
-// back fills the same ones.
+// copied the moment it joins the scene and sampled into one-metre voxels by a worker. Voxels are kept: a cell that
+// streams out and comes back fills the same ones.
 import * as THREE from 'three';
+import { voxelise } from './voxel-worker.js';
 
-const SIDE = 32, STEP = .8;
+const SIDE = 32;
 
 export function createVoxels() {
-  const chunks = new Map(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const chunks = new Map(), a = new THREE.Vector3();
   const key = (x, y, z) => (x + 512) * 1048576 + (z + 512) * 1024 + y;
-  function mark(x, y, z) {
-    x = Math.floor(x); y = Math.floor(y); z = Math.floor(z);
-    if (y < 0) return;
-    const k = key(x >> 5, y >> 5, z >> 5);
-    let chunk = chunks.get(k);
-    if (!chunk) chunks.set(k, chunk = new Uint8Array(SIDE ** 3 / 8));
-    const i = (x & 31) + (z & 31) * SIDE + (y & 31) * SIDE * SIDE;
-    chunk[i >> 3] |= 1 << (i & 7);
-  }
+  let waiting = 0, worker = null;
+  const merge = made => {
+    for (const [k, bits] of made) {
+      const old = chunks.get(k);
+      if (old) for (let i = 0; i < bits.length; i++) old[i] |= bits[i]; else chunks.set(k, bits);
+    }
+    waiting--;
+  };
+  try {
+    worker = new Worker(new URL('./voxel-worker.js', import.meta.url), { type: 'module' });
+    worker.onmessage = e => merge(e.data);
+  } catch { /* no module workers: the drawing thread does it, with a short stall per cell */ }
   function solid(x, y, z) {
     x = Math.floor(x); y = Math.floor(y); z = Math.floor(z);
     if (y < 0) return true;
@@ -27,18 +31,16 @@ export function createVoxels() {
   }
   function add(object) {
     object.updateMatrixWorld(true);
+    const parts = [], copies = new Map(), copy = array => copies.get(array) || copies.set(array, array.slice()).get(array);
     object.traverse(mesh => {
       if (!mesh.isMesh) return;
-      const { index, attributes: { position } } = mesh.geometry, count = index?.count ?? position.count;
-      for (let i = 0; i < count; i += 3) {
-        [a, b, c].forEach((v, k) => v.fromBufferAttribute(position, index ? index.getX(i + k) : i + k).applyMatrix4(mesh.matrixWorld));
-        const n = Math.max(1, Math.ceil(Math.max(a.distanceTo(b), a.distanceTo(c), b.distanceTo(c)) / STEP));
-        for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) {
-          const s = u / n, t = v / n, r = 1 - s - t;
-          mark(a.x * r + b.x * s + c.x * t, a.y * r + b.y * s + c.y * t, a.z * r + b.z * s + c.z * t);
-        }
-      }
+      const { index, attributes: { position } } = mesh.geometry, source = position.isInterleavedBufferAttribute ? position.data : position;
+      const full = { Int8Array: 127, Uint8Array: 255, Int16Array: 32767, Uint16Array: 65535 }[source.array.constructor.name];
+      parts.push({ array: copy(source.array), stride: source.stride || 3, offset: position.offset || 0, scale: position.normalized && full ? 1 / full : 1,
+        index: index && copy(index.array), matrix: mesh.matrixWorld.elements.slice() });
     });
+    waiting++;
+    if (worker) worker.postMessage(parts, [...copies.values()].map(c => c.buffer)); else merge(voxelise(parts));
   }
   // Distance to the nearest solid voxel centre within `reach`, and the way out of it.
   function clearance(p, reach, away) {
@@ -55,5 +57,5 @@ export function createVoxels() {
     }
     return best;
   }
-  return { add, solid, clearance, get size() { return chunks.size; } };
+  return { add, solid, clearance, get size() { return chunks.size; }, get waiting() { return waiting; } };
 }

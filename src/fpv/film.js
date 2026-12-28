@@ -24,7 +24,7 @@ export async function createFilm(app) {
   ];
   const canvas = document.createElement('canvas'); canvas.width = innerWidth; canvas.height = innerHeight;
   const ctx = canvas.getContext('2d', { colorType: 'float16' }); // eight bits would band when exposures are averaged
-  let streamed = null;
+  let streamed = null, lived = null;
   async function settle(t) {
     tour.pose(line(t), camera); camera.updateMatrixWorld();
     for (let i = 0, calm = 0; i < 4000 && calm < 3; i++) { city.stream(); calm = app.settled() ? calm + 1 : 0; await new Promise(r => setTimeout(r, 4)); }
@@ -32,16 +32,20 @@ export async function createFilm(app) {
   async function draw(t, jitter = [0, 0]) {
     if (streamed === null || Math.abs(t - streamed) > .25) { await settle(t); streamed = t; }
     tour.pose(line(t), camera);
+    const passed = lived === null ? 0 : t - lived; lived = t;
+    city.life.update(passed > 0 && passed < .05 ? passed : 1 / 240, camera); city.signals.update(passed > 0 && passed < .05 ? passed : 1 / 240);
+    camera.position.y += city.life.lift(camera.position);
     camera.setViewOffset(innerWidth, innerHeight, jitter[0], jitter[1], innerWidth, innerHeight);
     camera.updateMatrixWorld();
     const night = ease((t - dusk) / 4.6);
-    city.setNight(night); wet.value = night * .85; app.glow.strength.value = .3 * night;
+    city.setNight(night); wet.value = night * .85; app.glow.strength.value = .22 * night;
     const s = t - REVEAL, e = t - close;
     // Out from the crossing at the start, back in to the same place at the end.
     scan.wave.value = s < 5 || e > 0 ? 1 : 0;
     scan.radius.value = s <= 0 ? -40 : s < 5 ? 20 * s + 125 * s * s : e < 0 ? 1e5 : 1500 * (1 - ease(e / 3.6)) ** 2 - 40 * ease(e / 3.6);
     if (e > 0) scan.centre.set(20, -60); else scan.centre.set(-20, -330);
-    city.update(1 / 240);
+    // The street moves by exactly the time that passed on film; a jump to another moment is not lived through.
+    city.update(0);
     await post.renderAsync();
   }
   function write(t) {
@@ -70,6 +74,8 @@ export async function createFilm(app) {
     ctx.globalAlpha = 1; ctx.shadowBlur = 0;
   }
   const SPREAD = [[-.375, -.125], [.125, -.375], [.375, .125], [-.125, .375], [-.25, .25], [.25, .25], [.25, -.25], [-.25, -.25]];
+  // The film starts this far into the signal cycle: people then cross in front of the camera at both turns.
+  for (let s = 0; s < 25; s += .05) { city.life.update(.05, camera); city.signals.update(.05); }
   app.film = {
     duration, draw, dusk, close,
     // One finished frame: `exposures` moments across a half-open shutter, averaged, with its titles.
@@ -83,6 +89,21 @@ export async function createFilm(app) {
     },
     async send(url, first, last, step, exposures, fps) {
       for (let i = first; i < last; i += step) await fetch(`${url}/${i}`, { method: 'POST', body: await app.film.frame(i / fps, exposures, fps) });
+    },
+    // How near the flight comes to the traffic of this very film, without drawing it: [film s, metres, kind].
+    traffic(step = 1 / 60) {
+      const near = [];
+      for (let t = 0; t < flight; t += step) {
+        tour.pose(line(t), camera); city.life.update(step, camera); city.signals.update(step);
+        const rise = city.life.lift(camera.position), p = camera.position; p.y += rise;
+        for (const v of city.life.traffic.vehicles) {
+          const x = v.x - p.x, z = v.z - p.z;
+          if (Math.abs(x) > 12 || Math.abs(z) > 12) continue;
+          const d = Math.hypot(Math.max(0, Math.abs(x * v.dx + z * v.dz) - v.length / 2), Math.max(0, Math.abs(x * v.dz - z * v.dx) - v.width / 2), Math.max(0, p.y - v.y - v.height));
+          if (d < 1.4) near.push([+t.toFixed(2), +d.toFixed(2), v.kind, +rise.toFixed(1)]);
+        }
+      }
+      return near;
     },
     // The closest the line comes to anything solid, per moment.
     async clearances(step = .1) {

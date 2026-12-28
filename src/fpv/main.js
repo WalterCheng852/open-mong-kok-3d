@@ -26,7 +26,8 @@ async function start() {
   await renderer.init();
   installWebGLInstanceLimit(renderer); keepRenderPassDescriptors(renderer);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(86, 1, .25, 2600), voxels = createVoxels();
-  const ratio = () => film ? 1 : Math.min(devicePixelRatio, 1.5, Math.sqrt(2.6e6 / (innerWidth * innerHeight)));
+  let sharpness = 1; // falls in steps on a computer that cannot keep up, see pace()
+  const ratio = () => film ? 1 : sharpness * Math.min(devicePixelRatio, 1.5, Math.sqrt(2.6e6 / (innerWidth * innerHeight)));
   function resize() {
     if (!innerWidth || !innerHeight) return;
     renderer.setPixelRatio(ratio()); renderer.setSize(innerWidth, innerHeight);
@@ -42,7 +43,7 @@ async function start() {
   const tour = createTour(), drone = createDrone(voxels);
 
   const post = new THREE.PostProcessing(renderer), scenePass = pass(scene, camera, { samples: coarse ? 0 : 4 });
-  const color = scenePass.getTextureNode('output'), glow = bloom(color, .28, .4, .92);
+  const color = scenePass.getTextureNode('output'), glow = bloom(color, .22, .25, .95);
   const scan = createScan(color, scenePass.getTextureNode('depth'), color.add(glow), camera, scene.background, night);
   post.outputNode = scan.node;
 
@@ -99,13 +100,20 @@ async function start() {
   }
   setMode('tour'); startScan(); stepScan(0); post.render();
   $('load').classList.add('done'); $('osd').hidden = false;
-  let last = performance.now(), place = '';
+  let last = performance.now(), place = '', slow = 0, usual = 16;
+  // Smooth beats sharp: after a few seconds under about 48 frames a second, draw fewer pixels.
+  function pace(ms) {
+    if (ms > 200) return; // a tab that was away
+    usual += (ms - usual) * .03; slow = usual > 21 ? slow + ms : 0;
+    if (slow > 2500 && sharpness > .6) { sharpness *= .85; slow = 0; usual = 16; resize(); }
+  }
   renderer.setAnimationLoop(now => {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const dt = Math.min(.05, (now - last) / 1000), before = last; last = now;
     if (document.hidden || !innerWidth) return;
-    if (mode === 'tour') { clock += dt; if (clock > tour.duration) clock = 0; speed = tour.pose(clock, camera); }
+    pace(now - before);
+    if (mode === 'tour') { clock += dt; if (clock > tour.duration) clock = 0; speed = tour.pose(clock, camera); camera.position.y += city.life.lift(camera.position); }
     else {
-      const busy = drone.read(dt); drone.step(dt); drone.view(camera); speed = drone.velocity.length();
+      const busy = drone.read(dt); drone.step(dt); drone.position.y += city.life.lift(drone.position, 6) * (1 - Math.exp(-dt * 12)); drone.view(camera); speed = drone.velocity.length();
       if (busy && (idle += dt) > 4) $('keys').style.opacity = 0;
     }
     if (hour !== hourTo) { hour = Math.max(0, Math.min(1, hour + Math.sign(hourTo - hour) * dt / 3)); city.setNight(hour * hour * (3 - 2 * hour)); }

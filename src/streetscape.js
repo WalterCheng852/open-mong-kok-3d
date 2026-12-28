@@ -191,7 +191,7 @@ export function createStreetscape(data, lampSpots, clear = () => true, busStops 
 
   // --- sky: city glow at the horizon, deep blue overhead, a few low clouds lit from below.
   const dir = positionLocal.normalize(), up = dir.y.max(0);
-  const nightSky = mix(vec3(.17, .115, .085), vec3(.012, .013, .022), smoothstep(0, .5, up).pow(.6));
+  const nightSky = mix(vec3(.115, .080, .062), vec3(.012, .013, .022), smoothstep(0, .5, up).pow(.6));
   // Day: the haze colour at the horizon matches the fog (HORIZON in main.js), blue overhead, fair-weather cloud and a
   // glow round the sun; rain cloud closes it over.
   const sheet = vec3(dir.x.div(up.add(.16)), dir.z.div(up.add(.16)), 7.3);
@@ -208,26 +208,17 @@ export function createStreetscape(data, lampSpots, clear = () => true, busStops 
   const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), skyMaterial);
   sky.renderOrder = -10; sky.frustumCulled = false; group.add(sky);
 
-  // --- lamp light pools on the road and halos at the lamp heads (additive, night only).
-  const poolMaterial = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  // --- halos at the lamp heads (additive, night only). The light they throw on the street is baked in lamp-light.js.
+  const haloMaterial = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
   const fall = uv().sub(.5).length().mul(2).oneMinus().max(0);
-  poolMaterial.colorNode = vec3(1, .60, .24).mul(fall.pow(1.5)).mul(.46).mul(night);
-  poolMaterial.opacityNode = float(1);
-  const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(20, 20).rotateX(-Math.PI / 2), poolMaterial, lampSpots.length);
-  const haloMaterial = poolMaterial.clone();
-  haloMaterial.colorNode = vec3(1, .78, .5).mul(fall.pow(4.5)).mul(.48).mul(night);
+  haloMaterial.colorNode = vec3(1, .78, .5).mul(fall.pow(4.5)).mul(.48).mul(night); haloMaterial.opacityNode = float(1);
   const cross = new THREE.PlaneGeometry(7, 7), cross2 = cross.clone().rotateY(Math.PI / 2);
   const halos = new THREE.InstancedMesh(cross, haloMaterial, lampSpots.length);
   const halos2 = new THREE.InstancedMesh(cross2, haloMaterial, lampSpots.length);
   const m = new THREE.Matrix4();
-  lampSpots.forEach(([x, z, tx, tz], i) => {
-    pools.setMatrixAt(i, m.makeTranslation(x + tx * 3.4, .07, z + tz * 3.4));
-    halos.setMatrixAt(i, m.makeTranslation(x + tx * 1.2, 9, z + tz * 1.2));
-    halos2.setMatrixAt(i, m);
-  });
-  pools.renderOrder = 1; halos.renderOrder = halos2.renderOrder = 3;
-  pools.frustumCulled = halos.frustumCulled = halos2.frustumCulled = false;
-  group.add(pools, halos, halos2);
+  lampSpots.forEach(([x, z, tx, tz], i) => { halos.setMatrixAt(i, m.makeTranslation(x + tx * 1.2, 9, z + tz * 1.2)); halos2.setMatrixAt(i, m); });
+  halos.renderOrder = halos2.renderOrder = 3; halos.frustumCulled = halos2.frustumCulled = false;
+  group.add(halos, halos2);
 
   // --- street furniture along the pavement edge of the larger streets.
   const kinds = { bollard: [], bin: [], hydrant: [], stop: [], manhole: [] };
@@ -278,7 +269,7 @@ export function createStreetscape(data, lampSpots, clear = () => true, busStops 
     bin: [binGeometry(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55 })],
     hydrant: [new THREE.CylinderGeometry(.11, .14, .65, 8).translate(0, .33, 0), std(0xa8231c, .5)],
     stop: [new THREE.BoxGeometry(.04, 3, .04).translate(0, 1.5, 0), std(0x6a6f78, .4, .8)],
-    manhole: [new THREE.CylinderGeometry(.42, .42, .015, 20).translate(0, .04, 0), std(0x15171b, .4, .7)],
+    manhole: [new THREE.CylinderGeometry(.42, .42, .015, 20).translate(0, .04, 0), std(0x56585a, .7, .15)],
   };
   const q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
   for (const [kind, list] of Object.entries(kinds)) {

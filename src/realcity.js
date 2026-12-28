@@ -294,8 +294,9 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
   const signLight = smoothstep(.45, .75, vivid).mul(smoothstep(.1, .35, brightest)).mul(smoothstep(9, 18, height).oneMinus()).mul(1.5);
   // Levels follow photos of this road at 10 pm: the walls stay readable to the top, warm where the street lamps reach
   // and grey above, and very few rooms are lit. Black walls under a grid of lit rooms looked generated, not photographed.
-  const streetLit = mix(vec3(.46, .38, .28), vec3(.23, .235, .26), smoothstep(4, 34, height));
-  const nightGlow = photo.max(0).pow(.85).mul(streetLit).add(photo.mul(shopLight.mul(1.5).max(signLight)).mul(upright));
+  const streetLit = mix(vec3(.20, .185, .17), vec3(.13, .135, .155), smoothstep(4, 34, height));
+  const shone = shopLight.mul(1.5).max(signLight);
+  const nightGlow = photo.max(0).pow(.85).mul(streetLit).add(photo.mul(shone.div(brightest.mul(shone).mul(.9).add(1))).mul(upright)); // a white shop keeps its picture instead of burning out
   // By day they already hold their own shading, so part of the photo shows as it is or shaded walls turn black.
   // By day dark window glass mirrors the street: sky when the view glances upwards, the pale block opposite when level.
   // Only photo pixels that are dark or blue-green glass do it, more at a glancing angle, so concrete and shops stay matt.

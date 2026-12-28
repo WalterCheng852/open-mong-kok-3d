@@ -39,7 +39,7 @@ export function createScan(color, depth, finished, camera, haze, night) {
     // The map ends about 1.5 km out; haze closes it instead of an edge. From high up at night the glow on the clouds,
     // painted for eyes in the street, would outshine the city.
     const up = smoothstep(20, 110, eye.y), high = up.mul(night), light = dot => dot.dot(vec3(.2126, .7152, .0722));
-    const near = finished.rgb.max(sky.select(float(0), night.mul(onGround.select(float(.035), float(.008)))));
+    const near = finished.rgb.max(sky.select(float(0), night.mul(onGround.select(float(.012), float(.008)))));
     // From above, streets and windows carry the night: walls and roofs the lamps do not reach fall back.
     const unlit = smoothstep(6, 45, point.y).mul(smoothstep(.10, .34, light(near)).oneMinus()).mul(high).mul(.5);
     // Coloured lamps too far away to resolve would sparkle as single pixels.

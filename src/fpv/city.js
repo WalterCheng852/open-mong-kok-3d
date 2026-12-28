@@ -24,11 +24,13 @@ import { createPlanterWalls } from '../planter-walls.js';
 import { createRailings } from '../railings.js';
 import { createKerbs } from '../kerbs.js';
 import { createRoadBeds } from '../road-beds.js';
+import { bakeLampLight, createLampLight } from '../lamp-light.js';
+import { createStreetLife } from '../street-life.js';
 
 const json = name => fetch(`./data/${name}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
 const mix = (a, b, t) => a + (b - a) * t;
 
-export async function createCity({ renderer, scene, camera, onCell = () => {}, onLoad = () => {}, radius = 600, sharpRadius = 230, textureBudget = 1.2e9 }) {
+export async function createCity({ renderer, scene, camera, onCell = () => {}, onLoad = () => {}, radius = 600, sharpRadius = 230, textureBudget = 1.2e9, streetLife = 1 }) {
   onLoad(.05);
   const [roads, decks, pavement, lampPosts, trees, crossings, photoGaps, busStops, roadLines, stops, turns, arrows, boxes, marks, limits] = await Promise.all(
     ['mongkok', 'elevated-drivable', 'hyd-pavement', 'hyd-lampposts', 'hyd-trees', 'td-crossings', 'photo-gaps', 'bus-stops', 'td-road-lines', 'stops', 'turns', 'td-turn-arrows', 'td-yellow-boxes', 'td-street-marks', 'speed-limits'].map(json));
@@ -47,6 +49,7 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
 
   const index = await loadRealIndex();
   const world = createWorld(data, index, photoGaps);
+  scene.add(createLampLight(bakeLampLight(world.lampSpots, world.bounds, world.hit, data.roads)));
   onLoad(.4);
   const shadow = createSunShadow(renderer, sun, world.shade);
   sun.colorNode = world.shade.sunNode; hemi.colorNode = world.shade.skyNode;
@@ -75,6 +78,8 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   const interchange = createInterchangeGround(data, { polygons: landcover.polygons, solids: world.sceneryColliders, approaches: signals.approaches, walls: walls.layout.segments, ends: ends.blocks });
   const paint = createRoadMarks(data, stops, signals.approaches, turns, limits?.segments || [], arrows?.marks, boxes?.boxes, marks?.marks, roadLines?.lines, crossings?.stripes);
   scene.add(world.group, landcover.group, boundaries.group, walls.group, railings.group, kerbs.group, beds.group, ends.group, skyline.mesh, signs, furniture.group, signals.group, noEntry.group, interchange.group, paint);
+  const life = streetLife > 0 ? await createStreetLife(data, signals, { reflections: reflections.texture, stripes: crossings?.stripes, busy: streetLife }) : null;
+  if (life) scene.add(life.group);
   castsAndReceives(scene);
   onLoad(.7);
   const props = [
@@ -84,7 +89,7 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   wet.value = 0; overcast.value = 0;
 
   const DAY = { haze: new THREE.Color(.66, .73, .79), sky: new THREE.Color(.82, .90, 1).multiplyScalar(2.5), sun: new THREE.Color(1, .93, .80).multiplyScalar(3.5), ground: new THREE.Color(0x8a8176) };
-  const DARK = { haze: new THREE.Color(0x0a0c18), sky: new THREE.Color(0x8190b8).multiplyScalar(.88 * .88), sun: new THREE.Color(0, 0, 0), ground: new THREE.Color(0x453942) };
+  const DARK = { haze: new THREE.Color(.030, .022, .021), sky: new THREE.Color(0x8190b8).multiplyScalar(.88 * .88), sun: new THREE.Color(0, 0, 0), ground: new THREE.Color(0x453942) };
   function setNight(t) {
     night.value = t;
     scene.background.lerpColors(DAY.haze, DARK.haze, t); scene.fog.color.copy(scene.background);
@@ -98,7 +103,7 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   const facing = new THREE.Vector3();
   function update(dt) {
     const { x, y, z } = camera.position, heading = (camera.getWorldDirection(facing), Math.atan2(facing.x, facing.z));
-    signals.update(dt);
+    signals.update(dt); life?.update(dt, camera);
     boundaries.update(x, z);
     for (const set of props) set.update(x, z);
     for (const part of [walls, railings, kerbs, beds]) part.update(x, z);
@@ -117,5 +122,5 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
     const heading = Math.atan2(facing.x, facing.z);
     buildings?.update(camera.position.x, camera.position.z, heading, 0, null, heading);
   }
-  return { data, world, buildings, signals, shadow, setNight, update, stream, get night() { return night.value; }, streetAt: world.streetAt, trees: data.trees, lampPosts: data.lampPosts };
+  return { data, world, buildings, signals, life, shadow, setNight, update, stream, get night() { return night.value; }, streetAt: world.streetAt, trees: data.trees, lampPosts: data.lampPosts };
 }

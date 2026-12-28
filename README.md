@@ -36,7 +36,10 @@ Gamepads, radios in USB joystick mode (Mode 2) and touch screens are wired up; n
   306 cells of 150 m with photo-textured buildings around Mong Kok, Yau Ma Tei, Prince Edward and Tai Kok Tsui
 - 路面、行人路、標線、過路處、欄杆、路牌、街燈（4,342 枝）、路旁樹木（2,802 棵）、交通燈位置
   Carriageways, footways, road paint, crossings, railings, signs, lamp posts, roadside trees and signal positions
-- 日間與夜晚 Day and night
+- 日間與夜晚，街燈的光按每枝燈的實際位置計算
+  Day and night, with the light of the street lamps worked out from where each one stands
+- 會看交通燈的車流、泊車和行人。這部分是模擬，不是真實記錄；傳入 `streetLife: 0` 便只有地圖
+  Traffic that obeys the signals, parked cars and people. These are made up, not recorded; pass `streetLife: 0` for the bare map
 
 這個版本附帶全區的輕量貼圖，以及旺角中心的清晰貼圖。要全區清晰貼圖（約 1.8 GB）：
 This repository holds light textures for the whole area and sharp ones for the centre. For sharp textures everywhere (about 1.8 GB):
@@ -54,7 +57,7 @@ npm run hd
 import * as THREE from 'three';
 import { createCity } from './src/fpv/city.js';
 
-const city = await createCity({ renderer, scene, camera });
+const city = await createCity({ renderer, scene, camera, streetLife: 1 }); // 0 = 沒有車和人 no vehicles or people
 city.setNight(1);                 // 0 日間 day … 1 夜晚 night
 renderer.setAnimationLoop(() => {
   city.update(1 / 60);            // 路牌、樹木、燈光 signs, trees, lights around the camera
