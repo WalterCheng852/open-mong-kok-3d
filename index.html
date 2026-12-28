@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Open Mong Kok 3D</title>
+<meta name="description" content="Fly an FPV drone through a real 3D map of Mong Kok, Hong Kong, in the browser. Built from open government data and OpenStreetMap.">
+<link rel="stylesheet" href="/src/fpv/fpv.css">
+</head>
+<body>
+<div id="load" role="status"><b>Open Mong Kok 3D</b><i><u id="loadBar"></u></i><span id="loadText">載入地圖 Loading map</span></div>
+<div id="osd" hidden>
+  <div id="place"></div>
+  <div id="gauge"><b id="speed">0</b><small>km/h</small><b id="height">0</b><small>m</small></div>
+  <nav>
+    <button id="tour" aria-pressed="true">導覽 Tour <kbd>1</kbd></button>
+    <button id="fly" aria-pressed="false">飛行 Fly <kbd>2</kbd></button>
+    <button id="acro" aria-pressed="false">手動 Acro <kbd>3</kbd></button>
+    <button id="hour">夜晚 Night <kbd>N</kbd></button>
+    <button id="scan">掃描 Scan <kbd>B</kbd></button>
+  </nav>
+  <p id="keys"></p>
+  <div class="stick" id="stickL"><i></i></div><div class="stick" id="stickR"><i></i></div>
+</div>
+<footer>地圖資料：香港特別行政區政府（地政總署、運輸署、路政署）及 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+<script type="module" src="/src/fpv/main.js"></script>
+</body>
+</html>

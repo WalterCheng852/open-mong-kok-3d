@@ -1,0 +1,1837 @@
+{
+  "source": "Lands Department 3D Visualisation Map (Individualised models)",
+  "url": "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-3d-visualisation-map-individualised-models",
+  "origin": [
+    835508.212,
+    819778.245
+  ],
+  "localOnly": true,
+  "conversion": "existing builder --lite; ground-normalized buildings, not surveyed terrain elevation",
+  "models": [
+    {
+      "id": "B346121837201063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "bdd8bb5e1a67791b49739372534122f2a91d5fc0ac8c4d4d24a133f8668d4181"
+    },
+    {
+      "id": "B346361833301063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "8fa43bb4a0c33ef12a8b3048ac7faf13c8de3f6669dd851d568d7024010fba7b"
+    },
+    {
+      "id": "B346481840701063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "55cfafb22d68e3a2efa39360fdbe8f10c6a408380fffa1ecfec39eec8dd9627d"
+    },
+    {
+      "id": "B346541832601063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "32c03d5c8b6ef1502eebe50762800141d5588ada1e7ffdb92ccf242ee17e3c3c"
+    },
+    {
+      "id": "B346561835401063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "c6fe2ec10ecef84b1445c45a46394fd8596e4b582fc36e807d7551e541aeded1"
+    },
+    {
+      "id": "B346621842801063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "733df4accbf689b816f273d02f575d9615967b2ef4596e12a80967cf25ec8746"
+    },
+    {
+      "id": "B346711835301063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "0ee25a1bafa6c51601ddb1be5635344e7437954955b0e68d999e32c4550c00ca"
+    },
+    {
+      "id": "B346821836401063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "ab85ceb6445ea57b143599a75211ef88db17d134ed4f1c9b52b80b024d0ce706"
+    },
+    {
+      "id": "B346911835501063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "4616fd8f81146b3e7fe2bddeab2640fe6f40ff61d24603e17df5a1048f96f71b"
+    },
+    {
+      "id": "B346931833201063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "9781f02c9d4250ac416cbc96816e1184f4e213f71a166bed053829673f9017e8"
+    },
+    {
+      "id": "B347021841101063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "6899fc18b441c804a3f646a2fbb599e868ec73dbf0d0049ebf241edfda6cb1f5"
+    },
+    {
+      "id": "B347101828101063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "5fadf9acf76b1d978fb1ebf4e7de29bb31b946ff25fe68c9a4b4d357ca4091a1"
+    },
+    {
+      "id": "B347111840701063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "4d5d157973564b1ad5e1af0f0a1129f53458e9da053c8ee54e1a499c1f44e4e6"
+    },
+    {
+      "id": "B347181834301063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "e120694e14c31887070e5cf78a581eebb2ef2d95c533ba9bc07861aba2d98208"
+    },
+    {
+      "id": "B347191840501063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "e68537acef61e491cd1c34f86dc5a138528debba8fb3848e4c9f2a89b55efdd9"
+    },
+    {
+      "id": "B347341832601063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "5ac95ed83829fbfa614cb62216aae947327d39b76ba12299e489455c3297a5ab"
+    },
+    {
+      "id": "B347391833901063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "2810b7b9775ab7d47f2a03880abf65d3c12f3f54e4e4a6d2be99f5bd09ad62cf"
+    },
+    {
+      "id": "B347551837601063A0",
+      "cell": "-6,9",
+      "sheet": "11-NW-24C",
+      "sha256": "292e4ea6c6027b332b034f8c2cef7072be615c5f1e3ca08820df1cbdfec75729"
+    },
+    {
+      "id": "B346461843501063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "4e54ae64b7193173736aa3b7476ed4376dc1df3070aca84d88c61fadb67f8318"
+    },
+    {
+      "id": "B346521843101063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "223a7b574015d54161efedea4d4dcd8092f45fa1597e4a64414c4f0b20c7a197"
+    },
+    {
+      "id": "B346621849301063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "1e7ca49359069b5a525a5ffb90044426595e5105d2744fe8f9569dd1fb86232c"
+    },
+    {
+      "id": "B346641847801063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "d398eb375f51682fd5424a0d7a33f7371a0fad4f010d1a1d34b02ed46295e458"
+    },
+    {
+      "id": "B346651845001063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "1a0ed806ffe3a911a490f45e9841a8e4a580a644cfa866f38639be3126faaad4"
+    },
+    {
+      "id": "B346701847501063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "689741f4f335fd2c547fa92e5ebb2c03376d121838fa0df1c5db4966aa341dd6"
+    },
+    {
+      "id": "B346801847101063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "154e61ee128fd3c0ccd8ab07b3ae67d5c8a59b118b485e2145ff0e8bd0fe2832"
+    },
+    {
+      "id": "B346911834502063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "a604d880bf8f1c13b21e3187b935eb3f74fd1fb092592d08d0c5c1c99fdf7218"
+    },
+    {
+      "id": "B347131842901063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "3fb7c615e6b309fb2840aee1330065ba29c1805c3bbabbc1628ea725ddcd48d4"
+    },
+    {
+      "id": "B347181853301063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "6ba68cbbe13302be3b2ce7e444980d145ed5ba33b660b9571d530ac49b61009b"
+    },
+    {
+      "id": "B347201845501063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "0581ed26bf693bbf19c9d83077d469e72686c6bf0005b5f731872de8be0d6cde"
+    },
+    {
+      "id": "B347241854501063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "dd95fa1aa23503711ada995876e050219120abe467e227218c2b77ea51a0a3c5"
+    },
+    {
+      "id": "B347301845101063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "adf08ec6f2405322c64232831c5619888744e6dad4d36bda6b20cea27e79cbf6"
+    },
+    {
+      "id": "B347351852701063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "66e90fa6cfbbb233693937d2d883e1c36841376111d8797fffd801051a142bde"
+    },
+    {
+      "id": "B347361844801063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "58104a13209ca65485a729eb9fc7d0bc2b8f8afce62dc01eea0783bfa907d95c"
+    },
+    {
+      "id": "B347411853801063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "f821d12ccb768dec1367b3fba619be58141a742caff9149d866b21f38d776543"
+    },
+    {
+      "id": "B347421851101063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "35622ff8ed396b837334736bec8e50c975619016ded436604e376fea4db3a004"
+    },
+    {
+      "id": "B347501849801063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "be89d374ddc16d1ccbe3f8109176e24b9312f756e47c93a762b84309602fe22b"
+    },
+    {
+      "id": "B347531854901063A0",
+      "cell": "-6,8",
+      "sheet": "11-NW-24C",
+      "sha256": "de998e990a9a3d27e36bdf377a7b5270fdcc9899987f7d8040b77e7ff20d3439"
+    },
+    {
+      "id": "B349221845201063A0",
+      "cell": "-4,8",
+      "sheet": "11-NW-24C",
+      "sha256": "009bc6f3f7f9eaa3b60773de3dd63fa83430a2b9ba2fd7e711f4f8e06de94fa2"
+    },
+    {
+      "id": "B349661845401063A0",
+      "cell": "-4,8",
+      "sheet": "11-NW-24C",
+      "sha256": "af29afd9b430cd0a3e73878432509ed43d25eb3e1f56fcdf198a925ee41e2175"
+    },
+    {
+      "id": "B349681848601063A0",
+      "cell": "-4,8",
+      "sheet": "11-NW-24C",
+      "sha256": "6a422b581432c08c7e52c32e2f356637d80eeec677a14c766b13ca66cb370fda"
+    },
+    {
+      "id": "B349971856402063A1",
+      "cell": "-4,8",
+      "sheet": "11-NW-24C",
+      "sha256": "385725b63e86f56892ed50c592db8bfa99573140c6af35bba27ab07ac4584a43"
+    },
+    {
+      "id": "B350141857801063A0",
+      "cell": "-4,8",
+      "sheet": "11-NW-24C",
+      "sha256": "2e378721a3a479d583e64ab4d927deb44ea1e02a8871a98c5f69f7651a87d50c"
+    },
+    {
+      "id": "B359681829101063A0",
+      "cell": "3,9",
+      "sheet": "11-NW-24D",
+      "sha256": "f510ffa51346c8c2f82f1b7521758e04f7da68cc18453a5d643b9e6d35fbcd36"
+    },
+    {
+      "id": "B360561832301063A0",
+      "cell": "3,9",
+      "sheet": "11-NW-25C",
+      "sha256": "241c627ef0658c2741c495b89ff84d4e2c1697b389209c94ca159c075e4ff9c6"
+    },
+    {
+      "id": "B360691837401063A0",
+      "cell": "3,9",
+      "sheet": "11-NW-25C",
+      "sha256": "418e705285c2008ad31d1ae097e21a3e71dcd2a4eb6264ef3d35dab0ea248381"
+    },
+    {
+      "id": "B360881833301063A0",
+      "cell": "3,9",
+      "sheet": "11-NW-25C",
+      "sha256": "25318584be58b4b2f150f34ac69624cd9c9623b65e0475b97a8ae60792c2e522"
+    },
+    {
+      "id": "B360931832601063A0",
+      "cell": "3,9",
+      "sheet": "11-NW-25C",
+      "sha256": "84e3ba3ca50ed05d260462239fd6a390a9bfbb0eeddca5e77a56d63f6df53b77"
+    },
+    {
+      "id": "B360971829901063A0",
+      "cell": "3,9",
+      "sheet": "11-NW-25C",
+      "sha256": "cfea009a3d49adaa15300a170944e6b9bd18079e56bad8e61a57a5600de318e7"
+    },
+    {
+      "id": "B350122046801063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "56f7a3de5eceb52c7c22cf17d934d5302aa7214b05fc7d4a7a5baac343f1757a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350162046801063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "5e0e61c0c24edf2c724288f3730ad21e5bfcf75184d87d18760bf980ec7c86db",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350212046901063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "f2782011a46db3e79e39d3256fdb5bfbfcca4171c5f424ae4b802093509887ee",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350262046901063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "1a4dc66736cabfe87430f84b4de255d0ff2e3f5e9b31a88baaeca191989aa96e",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350292040401063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "e0cae82b25efca114ff8c99b26d47a0fbeb830d429f9641c9057d6d25b8ced35",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350302046901063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "8de7c57c80cf205c95224a742b9b404bdb1dead035e8dbf30623bfabed2b07c5",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350352046901063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "7570c7446684e49f412caa3aef7b5921de30ba27138c21d020618ed4dae5f1f0",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350372044201063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "c575e654c7209e7c9ceb8255577dce8c8c539bc604c6cf9c9c19b930beefc336",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350402046901063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "bd5616a5c099223a575e0f54a583ec4fb8581bf59335595fdb27eab4db5f5cf1",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350412044202063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "e9f29bb0c0b7608da195d324cd78efde297efdbb35681674acff1e53ab3e1ba2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350452046701063A0",
+      "cell": "-4,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "d38613535a6514fa620d15542449eb958f6518f170d3a8c01ed7cb6c2d48b88d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350762051601063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "c7a740f92b61ad2e8d5e95cc9a3b7e1d09e720ede585bfa41966f4adc30be0b7",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350842046801063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "32af7f5aadb3f8859e1d915fd28d7fe7f93ac54a1b33a694d1048786cfd0f5d0",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350912047101063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "7c8bbcdf3a4f98f53ff0f291d81ecba6e50da10f646264b7d04761f9b37744ff",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350962052501063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "a358a84cb9d9c1602f6807bbca93c53597a8ebaa39ec2bc3c028f8024d0c106a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B350972047101063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "ec207ebb48e929710c27de3f4d80fbfdd0381ba335458659541c9e0f9865c99e",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351012047201063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "65f7149a51ac890d64c55512e5c62a1af51946eccc3decc1e00cde450baa5b34",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351052047501063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "f767924c2c403c24194679b5281b948d67b68947bfe90618db094aee600ff48b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351112047501063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "8b62f2cdfb6b9b8976bb021366716b43be3a6f99f3b34d1c91842d771c9d061d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351152047701063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "0f3579c10cb738717cce9826ef7dd6d1c517e5375b80ced38c11849b1db8db6b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351172042501063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "0d48f0e35a2df34db57f1ddffaf6b903e3dd687a4c43e344789ea90603683b36",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351202047401063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "a42b4a24e1714329f5fbfb9f650a20fce7fc22603b5aaa6c188a48ae353e75b8",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351262047901063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "0d28f30ede03012f6c0ab9266134de5c1c680aad08d9acdd3c6fe5488678cde7",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351332044301063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "818bde2b7055316ff962041f29b429df636d0c52646a96134093f2cc04fd4ca4",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351352040101063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "da58f0b15d43c54ab0efdb67045b55167150cc6570dbeb4b1edab9ee5321ca8b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351372040401063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "7123d5211915bb9617ec7a63d9446cd1d8b386e8afede191d146ca99c8ee447d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351412046301063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "f111846f3a97215e2ada37681e638fc9fa3dc90d13d9b48c2912325e83f11b98",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351422047901063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "2800d65bab8b13dba775349109f8b497a072ca5717d31ad4b129f435891952a2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351432042501063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "503eb5b92661304140d142108dec33077a8a718ea26e96bf97459213eb538fda",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351522048301063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "6f342d3be3f09e954cda104c614e3b26cee43067d0dffd6980ed81e254e96fc6",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351542042801063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "81bf259802a0b9609b67b06cbca1a6f8d89c6c6bf0372f849aba229eefaf1af7",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351582048101063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "6b1f8f2beefc33b9f42980292c67bd8564ced38909b93bfe8fdebfc75226c6dc",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351602041501063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "da0f4a507a1327dd895c60189923af6fb7b134317406c9d412c9590c41da6f82",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351612048901063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "86a35d56dcc63ec311c01905a0a8087b1a373a666e568234f4704fda627d550d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351912047401063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "76c5a2dd41e82517c97ebc3f5a3fd87abff658dfd0ccb6509fe3eb961a3a5993",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351922046601063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "6a1b38c6165bff04eee1552a4a6adcb2ff12af8504db3b18c0bdd2aebe13e922",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351932045701063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "672547faf304e4e07da85b96df36e2e421b0965ae64174aacc7c1e7f5169d620",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351952044801063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "2ce1e47630f2730f32daac965694283641370df78ce6362c1aa98775ed332aff",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351962044001063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "21ed53e438f626dd5d9fb20792b840ea6da12e80bc074286e31995e1ef995b19",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351972043601063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "3719c12afacd76fc91abf2a35e9d5d75533433143eb74dbbef22b86df08f6ee2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351982043101063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "01411b4f83bfebfbc8622dc53d62d0710462b8f874045ead65df3db3f7e5b560",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B351982049302063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "4963f13a6f82e1f0528a463763f19c4a43735035b06894a7ebde30b901110f55",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352002042201063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "d13c54681ab89c4694ca792979c260e35b7e12a3bab269a9805e7f0d56b8d7ed",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352002042701063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "4c0434e1aabb2db2d83bd7f992300e4ecb54dec564ca924c61f5d692fc058b83",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352022041501063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "cd2249fc75dfdcb2c72d7a92ee7dcb654e3fa7794b039568f6a325407c6bd9c4",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352032049201063A0",
+      "cell": "-3,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "8627285fcd314eb427eb6389215e6cdaf927603489252ed279104092be453413",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352041875001063A0",
+      "cell": "-2,6",
+      "sheet": "11-NW-24A",
+      "sha256": "9c3fb436ac72537e5cc952ad76819f0588a8fa98106c0d1fc76201be122781ee",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352121878301063A0",
+      "cell": "-2,6",
+      "sheet": "11-NW-24A",
+      "sha256": "b745b6124714cf45ecc5055655fe84312aad0d0a73b792a20d27797af42a2a7d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352062084001063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "9a945e5b1b04851a579ac9a4569826284c199839c6b1fc763730d7216e1de738",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352152084401063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "8055672a08145b45f6145f6469839ed1943597e45717cf6a774da85bd0b2f23d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352192084901063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "35034ab7891dc8e3aeae0859537bdf6816187ce2221ca2f5053d90e508d79084",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352222085301063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "0037ca378f9e5ce62772ac9f5069e7106fc61442d5114143bbe55bcc2ee3d460",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352262085801063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "4b97bea38cbfe354a2b33839ec7322177ff0735fa070025ae53d193e0bc01ff2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352312094002063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "40b2d71e710a9f79400794e241f275e57867b262dacd4bba570234ffa57a7927",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352322094001063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "f9a563502470485cd693a12108a5cf05c73550fed7e921a8f20ba2dae52c49e6",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352342095601063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "da84e443b67e3ebc6d74715ed43ac37aaf6bcd42ea8ae27a7ca456f2e6b62210",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352342097501063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "2daf783b94407b85f3fe179a66bb199ee364354d2f7e7ee2c8cc7801a416ed7f",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352372095301063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "d0798cdd98e3d51e0e0a02a6528fed42a6c8577cdca3d43b9c961f6952ba8595",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352412094901063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "595c6e4303ba8ce65fa2e297862ac2c470b424dcbf4adef03ff5f8d5d00efcd9",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352452094501063A0",
+      "cell": "-2,-8",
+      "sheet": "11-NW-14C",
+      "sha256": "f6a7388d1c805706f8691b6bf813510979a340623ad429e5cd7a3f0de640b86a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352272098301063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14C",
+      "sha256": "ac931c52fbf016ebe51641aac455de7cab182631e7574480b55c89a147029eee",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352302097901063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14C",
+      "sha256": "f72478001eabfeb8c9bbc81f64a4f9e4187de78713ccf3fc2a94efd17e72a385",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352422110201063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14A",
+      "sha256": "cbe80e326c411c86ea144279b8885acbdc2239bedd52cffcf9aa8058b0229896",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352442110302063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14A",
+      "sha256": "b4fd476fcf997a3e6c92c043984562af672819c0dee3f58ab7073bc4b63b67b2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352452108001063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14A",
+      "sha256": "66e8857ee4703e5ab0515aa209f78e99bc636d95b0787507d511425f6f4a0993",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352702105701063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "3aeecde7cee9827751facdd4b417b2bc1ddc7f92488df0dd1255e359ada421f3",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352722105802063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "37f8e00a4a9ddc0e0adfc620fef0a8ad46c93b4a555d5ecbb93482cce2aa6bca",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352732101401063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "9b5b9afcf5f740631d8405943095b0e9c273a8b5149d682475cef368581b8190",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352762100801063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "cf68c6b00fccd454e18ae9ce9d852ec4935e0f87150f3e26e5693db9c85e924d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352782103101063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "cd95e429c30d9685ef9c03dde2c49e4c522155823dee63eeadbe026f6f9e7633",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352962101501063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "932e21d57fdcbb951c995ffe3741bf7608eb2857d1b16d0c99cca03f3a463c1c",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353162103402063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "8e206565c2dc0e8549259c06b5e0568d0a27bc29179582c71a48f8b7821a13e4",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353212103501063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "de4deca013a56ebf73486eeb79f4bcadbb2d005fea0c4ff732b5815eba29b654",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353412108701063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "012579d6c93978b5fca078eb0d3cf0679fa066627c2d020b1272aa93303471ca",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352132078701063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "59d00414571a91232a36de5f176dd01fc3151919268c8a4c3f9607bf5db54328",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352152080301063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "00dd834eb2dc18228896f76686d23092f7415ecd10ebc7b18b3c46a88fc8cfac",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352202071801063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "6d81ea1ec8265bfe5225e516dd3591adebd83e721d44f07890c74a654ac2e98b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352242079601063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "8c0be310b9baf076e9acb94ac9a49006d77b68971fdb970aadb3f1d1f541056b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352242080401063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "397d798bbc2e1de9b5427c0d0365dc87cc68d73150d41c5a39c0343d23b57756",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352342080501063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "2938a736917a3437cf990371c29bb804b558668a98666f1aacb2a30c48d72230",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352402080601063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "086d39b8d196ddd5f5d5e2f55c3c0c0f7861009909dc8ffd3183024f280fbf3c",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352472079701063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "fe68153d82501d89be42e415439bfec4ef4d598c2ad5c8ceef38c29e16eb25d2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352592078201063A0",
+      "cell": "-2,-7",
+      "sheet": "11-NW-14C",
+      "sha256": "de9c846a62af836c2bca98a6076a6cc525060cae1149494c5bf8973e3ac051ed",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352092048001063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "40a3c0ad12116ff9c4e3ae0a217a0f6a1331130b9e6e98f58573b64fe36af12f",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352102047201063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "31f2143cc7575acb417b9363e9625ddc0e451c2bfbbb0827d95793ad5b343baa",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352132046501063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "68ea179b57c1c3c20c9da8838829f30b469fbb2b273f81aedd6953e837f79319",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352142045101063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "66df756c1b8aec511aa7e78765c64177eeec0f7e4d2185df10c579c502ed93b6",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352142045501063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "db1e55db545a817ab1eee1ac1303233b58f7ee9565a5bfd71b1f52dc00281fab",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352142046001063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "cdc02e305a2dae00324117b43af78cdabfc19d54b798c8dbc2246c51cd453183",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352152044201063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "ddd1fafebe5c2292377620514f8d349a0267cbb667ef4196a2badfd32a619640",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352152044701063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "e9860615b56645dd4be8734d2e7821c783f14c7fd1736df0d8b4df9b10651e0f",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352162041701063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "f980030e655c552558708afc45bd5ab7849f45469a1beafceac77c54c0c51841",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352162043301063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "9afa713d588273dcb226a25c5bdfe852b2ce16182f43bc1d0351e0f8157571ac",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352162043801063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "000f95639587d60648c374cdec3adf4ddb9a1e738fef2a9d501c139a3919ad5a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352172042901063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "d8899d6e4d80f8a5064194e1e4cc81df98310b825ed5de3425c91c7d59c4f00c",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352192042601063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "dde40a267e0edd33d359769f3931bd7105c086e70ae5f41c716649b84d5e94cd",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352242041801063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "cef62de1547746601af2d900bb476edd53d597858ddc8d51f758b24e769efbe2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352322049001063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "5991479d3a415154adfe3e430e9287bd6041ee8b8a36739220e78b5861370679",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352372048001063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "dda31d3fb0baee7cde974ab1fb75f4046beaf48320cd9620acd3ca170dbd0287",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352412047501063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "2f957c2d27ed5098086e4ab96417c2a5e51cd7de6d025e0fea9eab8c96ca3b06",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352422047101063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "0496a14785e5814c5537784f13b299f8a05ce4653d73e52340646ef691b639de",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352442045101063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "c76c2c851b593c08070326276df107bfac00ce527d0eb2bb0fa68e4918b8bb09",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352452044001063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "1101f7e8f4437c26f1ee5babeea5f01f8d9366e864d27d2faf902ab417ace874",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352452044401063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "31a7ff5b62508b3a831c4320e276557d5999aa7c8d71c8c43d9a5748cc624bda",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352462043501063A0",
+      "cell": "-2,-5",
+      "sheet": "11-NW-14C",
+      "sha256": "d695dfc71864a1d8febcee019d5afd91a695eba49b71ff7299c219f32cbb134b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352541866201063A0",
+      "cell": "-2,7",
+      "sheet": "11-NW-24A",
+      "sha256": "4280f1729d23fa97859534095affeb216d4b6d81eedd83f31857f281b0c5bdf9",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352232066002063A0",
+      "cell": "-2,-6",
+      "sheet": "11-NW-14C",
+      "sha256": "10e6987b93b33dc52e23488257cfdaa0d1821d26d44c2b084c52d3e7be2e8a13",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352242064901063A0",
+      "cell": "-2,-6",
+      "sheet": "11-NW-14C",
+      "sha256": "d4ce2a775d6635c4166117c97f014b486510033f9095cdc4f44a630a1fb734b5",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352262066101063A0",
+      "cell": "-2,-6",
+      "sheet": "11-NW-14C",
+      "sha256": "5202cc3694c8738589e7af1d72a6f15339c12d19f8149c73901fb2f2ac76ce08",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352362062301063A0",
+      "cell": "-2,-6",
+      "sheet": "11-NW-14C",
+      "sha256": "37410ba9c4c600ee8ab9f4680f7e7375b0851bf792d80df577ec7fce30249f13",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352331976501063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "f34656f2ab343e9ef2cb2fe6f40936f3129558bafeab6a9f900089c2c4947309",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352401975401063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "96dd3637784a1590f03a1957c4f5406b2123716dcba9845c1b26ab2900542321",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352401976201063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "7c3d197ce08a532beaa2c7473894eb212179accf23352391b55c7568e5160765",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352411976801063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "7a19e7c67ee382233af90198aa16deed7b75646851f7f5f95da6bcbf9dea28af",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352421972701063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "59f941d9dcf8056f39ae9c1548cfce0a81075425b9bb13a1be950b059026b0c9",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352501975101063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "d0e1cdc71618cd3465357e1517c75796e5f9351eb3b52eea6a11be189f9d2fc1",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352511973501063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "633e9565672eb21dcf5105e871e70135161afc47612f417411e498cc8bc5d2c6",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352511974301063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "6d522e58029cb8fa16c2e65d399676a5bee7116e4657f350338c87a0860de1c2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352511974801063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "d8e5bb75ad24f213e004e12d1887079a00d524c177d91c5b13e4787a8213b0d7",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352521972401063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "bf1cfc91518591f1fdbbc3db2d8ef893abef3e1726a41a32a8b1fdbf9c542441",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352521973901063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "6f2b91a64e0f44294e312324c8a3350ddee9cc49f3003f227ee55d13ec80fab9",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352531972001063A0",
+      "cell": "-2,0",
+      "sheet": "11-NW-19C",
+      "sha256": "4b79dd3447bc4d38d883a756b5e3c815bb08de9cbb64bbf21a561d4184ad55e8",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B352461956901063A0",
+      "cell": "-2,1",
+      "sheet": "11-NW-19C",
+      "sha256": "eb66f1aa0b114af665237e22c3b15b88869b16313e11af792336ac2c61a7fa70",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353771858401063A0",
+      "cell": "-1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "f186941e0693caa204d505caff06a7221ff88f14996427eaff99bc51f6e0221d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353781858801063A0",
+      "cell": "-1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "32edf2710a0325120e4818e5d3ed27fb4bbd5b2eb76bc3be0fa48b1e6310231a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353791859301063A0",
+      "cell": "-1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "c1f960c3879720f58056987a7d3f4f00a09f92752e02a3afac25c7b02164bb7b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353961858401063A0",
+      "cell": "-1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "2cd8d065b2528849eaaa6872426962812bf4b514e9f0d5555df8342c64eace6b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353971858901063A0",
+      "cell": "-1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "f5cbc7553bb7c5764e08c6769077206a0a7fe8d7f71464e4d41f0035c9cf58ff",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353971859301063A0",
+      "cell": "-1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "cfed3dfc5db8ea09ca28718e19856470575bc9a54d41967656970227f9806037",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353981859701063A0",
+      "cell": "-1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "76751f9b0418823f97eb3248c6e8168fe9ddfb07ba168626875d595c22301b0a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353702108501063A0",
+      "cell": "-1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "0e3d9a9f4dd2c45c93807c2bd6484ddb041583ebfc289c057fc7423778a520a1",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B353742110101063A0",
+      "cell": "-1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "ca16d811ef5fea5beadee49ab1865dfaf7b623fbde89c3a7a0f0462cd86eb1b8",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B354602100801063A0",
+      "cell": "-1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "4b87613ebdbe1279750e417f49327c328481dfa9ecf9bd220e315a01b4797608",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B354602102401063A0",
+      "cell": "-1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "ea8bac815622ea9b503d89b4cfb174db4025b67f6adc377ae13f2c7827fd3098",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355171858301063A0",
+      "cell": "0,7",
+      "sheet": "11-NW-24D",
+      "sha256": "56a08a798b84498877f86625abd4a7eb8fd97b5d83952102278eeffd60b4784a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355181858701063A0",
+      "cell": "0,7",
+      "sheet": "11-NW-24D",
+      "sha256": "c3bcc7efa2491720cf86ee2d02eec7e35ef04d500077de01fc2b099e4916daa1",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355181859101063A0",
+      "cell": "0,7",
+      "sheet": "11-NW-24D",
+      "sha256": "f0d94475144a053a67b92d4ac395185bdda328df72855d56072c71b29247ed98",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355371858701063A0",
+      "cell": "0,7",
+      "sheet": "11-NW-24D",
+      "sha256": "051cc74905791201a62cf9645cf9143bcd5d798dcc10c09575f918b66286ddb7",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355381858001063A0",
+      "cell": "0,7",
+      "sheet": "11-NW-24D",
+      "sha256": "4e96a95ea2a461f7879dfe0e1317023f9d753176c9d1569ab78261cbfd316fce",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355651858701063A0",
+      "cell": "0,7",
+      "sheet": "11-NW-24D",
+      "sha256": "8ef4e94116f6b11d07f8f68145462ceac695f58e4dfb2d6045601d31ff8e0e5c",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355661859201063A0",
+      "cell": "0,7",
+      "sheet": "11-NW-24D",
+      "sha256": "5356c80877d2032a564e9bfde750e7524d0b113413cb1c0004dd3ce27f77b03e",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355622107801063A0",
+      "cell": "0,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "d9781860b18951989cef8eaaa9a3f2b11753609177238f0fb223bf741a9db0b0",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355732102801063A0",
+      "cell": "0,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "474ba532a6fa06ab20e32eefae285670a2cece1b86c4cd0e663095ab7aad8606",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355742105901063A0",
+      "cell": "0,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "0698cfc377d8fea9fb4c2c3ee552185eef428fbce24b0132e1764102c487a834",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355802107401063A0",
+      "cell": "0,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "f4b3593bf655919f595a0366d13a4ad7a00dfe60a1ba1e61163f16f5405f4b24",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355812104301063A0",
+      "cell": "0,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "6118587d5ff3ee6ba579efc826b9dda8a4683c16d617557c20122cdf3453667c",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B355942103101063A0",
+      "cell": "0,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "d918a824b41482eea00b71d32c40eab5edb777339426cc99e64a9f31d436644a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B356891859001063A0",
+      "cell": "1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "aebfc5ac849c3976cb871ea4d1e688f388bb565584bb44fb37b54fe86c8a2939",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B357381858401063A0",
+      "cell": "1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "7f9c4061e778c66a058b9a73e5ef41a2dc852d0595b27f4f44a8cbb9ca7d3b88",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B357711858901063A0",
+      "cell": "1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "da58dd3349d17bf81697c457ac3184e3b1dbb6c2e134c316623fd720be79f925",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B357951859101063A0",
+      "cell": "1,7",
+      "sheet": "11-NW-24D",
+      "sha256": "045ae594ff11cd3467b5d55c1c04a1b392c4e46562e6411c8cce587e1c4820f9",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B357562102901063A0",
+      "cell": "1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "2ef200eb0f88b9581913838ebb31af33e7dc0671bc24b39e84a2209c8a3b8e50",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B357992103901063A0",
+      "cell": "1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "69026ea48ae7eb0607fc1fe043367f6c3e0c6afc01bdcada03cc4034325a8438",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358052106401063A0",
+      "cell": "1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "6e7b5cde0be8095e9bd11283b8927321f764807dad5a7e94cb5f5f4a9313fb42",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358072101101063A0",
+      "cell": "1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "0b6d38134c1e9d65137c142584ce8e088b6a4e3a611d4b91487c0fe8d5d8a9b5",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358072111001063A0",
+      "cell": "1,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "3a4276b2ed35ea7d63820b5ea6267740528828a969bfb773bc9935a174723385",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358092108801063A0",
+      "cell": "2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "8fba26c95b92b7c7519af71480d7f8045b3a553fac985f881c0ad98cabf3f43e",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358402104601063A0",
+      "cell": "2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "2faf819927d3bbf9aea73e391d83fd01aef8aaa4a730f10aba00304837686b77",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358482107201063A0",
+      "cell": "2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "a60421687a8356bfcf0a8f89fa6bdb148c0462a9e74e3e0d9cc95dafcfd0e83f",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358562112201063A0",
+      "cell": "2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "545d5a06421ebfb64c619e1de7dfb0ef7fcb21d526cdad988d6d829ad2bf33cb",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358572109701063A0",
+      "cell": "2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "937471cdde4e23bd0b1e8eb4f01486d4d2867c93b03233050e1b1c7d59f294de",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358692105601063A0",
+      "cell": "2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "c8ad1d4c19cc92448470abe0bc74c5d8d076cf93a8e8eb05b12fe6bb06e4da05",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B358852107301063A0",
+      "cell": "2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "b8a6c6d09551482e0f57f0af18dffdb3902bcad0f423a6256873dc2a94d5c523",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360161909101063A0",
+      "cell": "3,4",
+      "sheet": "11-NW-25A",
+      "sha256": "e972ddf7ce954100845c6b1e36bf7c515b4d5502b846487a728249344b50c6d0",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360731903301063A0",
+      "cell": "3,4",
+      "sheet": "11-NW-25A",
+      "sha256": "c41f795506170a6a24c8c4622dfdcc7e17afd1a6809addcd4e59ed24964ddf0b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360672055601063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "a2c7c4b9c5f03d14ba6ab53a6bb2016e1ad85682bd5dc43764bf2ce7c4620832",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360702060701063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "f465c82a0ec7a0b1c05a54fffcc84d9b7d90d8d25bbab44b445e7fd8ad365128",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360712053301063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "940b306804776f633b21986d0a1b8fc0830247dccd69cb98cd6c706c8ee28b84",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360772053901063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "be1488295ed986ca0c9e1ebed913f1b3db18aadf0c83b586c60b17f5c0d36866",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360832053001063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "3fec52a630abe19849bf762d4fb7bf8507dc14fc8b01813bb2313a76c0eef626",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360852054601063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "5fd9d9ea38c3590120688aa21c99588c8037b65d8f84b689da89f3459e0b72f2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360902053701063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "5cd67cd6468ddb2fc660255ec19f481d13d6a285db9ccdd4e3173e77d7ce9b1e",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360331898001063A0",
+      "cell": "3,5",
+      "sheet": "11-NW-25A",
+      "sha256": "f992d8a9f30b009a5355383f20b2a49a098101f9356e12bc234ee59512870cb4",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360491891801063A0",
+      "cell": "3,5",
+      "sheet": "11-NW-25A",
+      "sha256": "1483692357928fe91bd5a11eac4b033f28c28e00d80b65a9d81f40aa996ebef3",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360621898701063A0",
+      "cell": "3,5",
+      "sheet": "11-NW-25A",
+      "sha256": "ac0409f8c9dbe65eab189d5ba92cc4bef3657381b585ed75de601ec6e7c10e8d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360731899001063A0",
+      "cell": "3,5",
+      "sheet": "11-NW-25A",
+      "sha256": "6d3f6653e4553a1aaeaabb92bab68855e1fa5cf5dcdbe2e6bf43bb3081193766",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360811896001063A0",
+      "cell": "3,5",
+      "sheet": "11-NW-25A",
+      "sha256": "29c160e45d838ca81b2081eae0a78105af372f98b0946a0ddedd3323fe06e310",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360821890501063A0",
+      "cell": "3,5",
+      "sheet": "11-NW-25A",
+      "sha256": "27584a39c5fd067f85ab9ee284c454ef9431d10c149de37345fcc0fcdec0c3c3",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360831899301063A0",
+      "cell": "3,5",
+      "sheet": "11-NW-25A",
+      "sha256": "318f93f693600d5edb0f048c37804c387e87a7bc61cbf199f10542706a90a521",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360442046401063A0",
+      "cell": "3,-5",
+      "sheet": "11-NW-15C",
+      "sha256": "633c689d1c747d32b5d6d17eed1c6bbad3ad1c756b2c9cb9acab5c9d9e274684",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360662048701063A0",
+      "cell": "3,-5",
+      "sheet": "11-NW-15C",
+      "sha256": "be0da920f2286ce0372a5641180c3ef225f4fdb1fae60fa5889f21fcde910370",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360131923301063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "de0c9c8bd01810c3644ebd0d3b0ed86dace0dc9e872323845893bb5b8a6ce6f2",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360211924101063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "983f9843a62c1660ad6518504317d0c900730571f011cbc180d67ad1b686073a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360301922201063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "c0c3838da1f583e221790596b3314d77a4c8bd85f641380e6e86646461c742a9",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360361922401063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "79874ac045b2c256bc96856d81e41b0d92029f68334299c70208ac148b766dce",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360401925301063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "83603f3b0afc1af5e0cb36c8acf7bafa395abd523248cda80f70a29673172d20",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360451922501063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "cb06ff86a43ce3c11391f46a66a0c62c9fe2d065c50f8be02ad9c58e87a7c19a",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360541922601063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "78c5a9aa76df13077514d29e39b463164fa200c63e940d3ed7d28ca57931a7ab",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360631922601063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "9619f0577bd6c4ec656834ae9c7cea5ea3e858066ca0f32b1d4f5c1cc909a134",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360711922301063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "1ef10546c7f4d3cc1f7a47af70175efcc0109b534163c8aaa2a2d9b66b3930d1",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360781921401063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "e817ec5c2d51e0954757b2f4a59b6a65a54b917f1e8d72f030b4e7e32f74fbdb",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360871921701063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "c048e8a56226ea786a0478fba48309d05732c7d7d4e5c9582e658e1631879d42",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360911924901063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "e1262b69625b38e3df293de6ef0e2b66ac14da50cbb50312bdb8b9b0b33587f3",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360961921401063A0",
+      "cell": "3,3",
+      "sheet": "11-NW-20C",
+      "sha256": "bab8569d40ec7733bab858a20295a9588adb3c5079dd0ac3226bed96bf27b294",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360382018101063A0",
+      "cell": "3,-3",
+      "sheet": "11-NW-20A",
+      "sha256": "ac8f8d6a3b5f3b059affffadac06ebbd8469ad1ef192198e3a5978f201aacdca",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360382018801063A0",
+      "cell": "3,-3",
+      "sheet": "11-NW-20A",
+      "sha256": "df3146ae926ecfbb5a3e66e59aa84898373f9776a6932517346e5e40a45e7d9e",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360502020901063A0",
+      "cell": "3,-3",
+      "sheet": "11-NW-20A",
+      "sha256": "ab4d8bf5d172c4faf45e3f60e2171d4e542dec7b12c8983d9ad2c85ba3a6ce5d",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360582020001063A0",
+      "cell": "3,-3",
+      "sheet": "11-NW-20A",
+      "sha256": "70690860bf71be09fe56f2489eb5321250a01fed7c4be3d66aa76489ef651edb",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360742019701063A0",
+      "cell": "3,-3",
+      "sheet": "11-NW-20A",
+      "sha256": "9e087279182a54904813a3400a01dabc9263e8041b29d2352fe3e537d5590df4",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360872020401063A0",
+      "cell": "3,-3",
+      "sheet": "11-NW-20A",
+      "sha256": "6b30c1f1d5479bab6e8eb7518f9d59c68796ea8c622aff6d9fdbc06d5763cbfb",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B361042020601063A0",
+      "cell": "3,-3",
+      "sheet": "11-NW-20A",
+      "sha256": "9ac22de2357967b7b22c39d773f2eb6f60292c300c74504db1791810dc0b8ab3",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360391887601063A0",
+      "cell": "3,6",
+      "sheet": "11-NW-25A",
+      "sha256": "f409c13e2bd1c7964cccc94753207415246154c93738db898e269aaaa4e8f47b",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360571880801063A0",
+      "cell": "3,6",
+      "sheet": "11-NW-25A",
+      "sha256": "a6fb554d5de2b02d2a6dd2efb55dda92919c0b936a8f7aa5f06ac88d94393a36",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360721878601063A0",
+      "cell": "3,6",
+      "sheet": "11-NW-25A",
+      "sha256": "0c6d1dd88371fb8bb005086e229d5a47af9c64ea96f73b2eebcf030b8fdfccb4",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360672025101063A0",
+      "cell": "3,-4",
+      "sheet": "11-NW-20A",
+      "sha256": "d9d30762373b484867395bbcc3cfa6a58cccbf99a5e721e585db96bf8bffadbc",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B360932024601063A0",
+      "cell": "3,-4",
+      "sheet": "11-NW-20A",
+      "sha256": "178ae3f458bc89fef77c267c224fde2dbd0d2a7db8b3e67ddf104fd3b3897dca",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B361012024801063A0",
+      "cell": "3,-4",
+      "sheet": "11-NW-20A",
+      "sha256": "bff3062787cbf40c8b90571ab484b788a6dd94f1de6afc81ac1eee9cb6237174",
+      "nonOverlapCheck": "Projected bounds overlap with each installed source model <= 0.5 square metres"
+    },
+    {
+      "id": "B362512113001063A0",
+      "cell": "5,-10",
+      "sheet": "11-NW-15A",
+      "sha256": "5e073a338271ba802ad5285886f6101032ff56cc9a71cf647ee0e39bb1a8c715",
+      "selection": "Model centre within original OSM bbox; cell centre outside bbox"
+    },
+    {
+      "id": "B352072107701063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14A",
+      "sha256": "4cb5e3e8b0d585b17e7a10056987428df31cfcfb733d1df7f42db750a5d7708b"
+    },
+    {
+      "id": "B352102098601063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14C",
+      "sha256": "c31d333f70f76140bf9455491b1ccddfa38fff7ae176ad93c36dc5a07f20d42a"
+    },
+    {
+      "id": "B352162104401063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14A",
+      "sha256": "992e14cfe60a8f44c6339466807e348e1166f64a454fa8542957f47bfe7bda8a"
+    },
+    {
+      "id": "B353012100301063A0",
+      "cell": "-2,-9",
+      "sheet": "11-NW-14B",
+      "sha256": "2b2ccc1ccf906cc2e5d57c32236e0f1fcf17d819a61fa933de313a087f04db52"
+    },
+    {
+      "id": "B352391877701063A0",
+      "cell": "-2,6",
+      "sheet": "11-NW-24A",
+      "sha256": "e3b2f47588de728e5667f3d2f907aa8ac6daf91e7bc4820a406105fc3c4a3b64"
+    },
+    {
+      "id": "B361092049201063A0",
+      "cell": "3,-5",
+      "sheet": "11-NW-15C",
+      "sha256": "a393d902ceeba72c070e4d1b8300d8da24e555470558ab632d59597dff5b8daf"
+    },
+    {
+      "id": "B360892055201063A0",
+      "cell": "3,-6",
+      "sheet": "11-NW-15C",
+      "sha256": "da4abb4e145fa17a2440ded6ffdc1be4b7f2ae21f1ead55b05b90faf3a2127fd"
+    }
+  ],
+  "omitted": [
+    {
+      "id": "B346341842501063A0",
+      "cell": "-6,9",
+      "reason": "corrupt JPEG"
+    },
+    {
+      "id": "I344251815407063A0",
+      "cell": "-6,8",
+      "reason": "infrastructure elevation not verified"
+    },
+    {
+      "id": "I348521816104063A0",
+      "cell": "-4,8",
+      "reason": "infrastructure elevation not verified"
+    },
+    {
+      "id": "I348921842003063A0",
+      "cell": "-4,8",
+      "reason": "infrastructure elevation not verified"
+    },
+    {
+      "id": "B346291850501063A0",
+      "cell": "-6,8",
+      "reason": "Ground-normalized mesh crosses a playable road centreline at y=1 m; elevation unresolved"
+    },
+    {
+      "id": "B350091844502063A0",
+      "cell": "-4,8",
+      "reason": "Ground-normalized mesh crosses a playable road centreline at y=1 m; elevation unresolved"
+    }
+  ],
+  "overlayCandidates": 607,
+  "acceptedOverlays": 207,
+  "deferredOverlays": 400,
+  "batch7": {
+    "audit": "docs/research/scenery-candidates.json",
+    "accepted": 7
+  }
+}

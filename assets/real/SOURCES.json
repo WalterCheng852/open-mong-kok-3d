@@ -1,0 +1,171 @@
+{
+  "dataset": "3D Visualisation Map (Individualised models)",
+  "provider": "Lands Department, Hong Kong SAR Government",
+  "retrieved": "2026-11-11",
+  "datasetUrl": "https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1671676915450_88604",
+  "sourceIndexUrl": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=landsd_rcd_1671676915450_88604&format=geojson&layer_name=Individualised_models",
+  "sourceIndexSha256": "fcddf9c5b9f3f4f7b7a223919a8037a1fcfbe7032f9ea5bbfefdac56c982621d",
+  "downloadUrlField": "Format_glTF",
+  "termsUrl": "https://3d.map.gov.hk/download-api",
+  "copyright": "Intellectual property in the source data remains with the Government and relevant organisations. See Open3Dhk terms; no CC licence is asserted.",
+  "conversion": {
+    "originHK1980": [
+      835508.212,
+      819778.245
+    ],
+    "cellMetres": 150,
+    "atlasPixels": 2048,
+    "shrink": 4,
+    "textureFormat": "KTX2 ETC1S",
+    "geometryCompression": "meshopt",
+    "inputSheetsCombined": true,
+    "streetHeightMetres": 12,
+    "streetShrink": 2,
+    "streetUVGrid": 8,
+    "streetCropOverlapSourcePixels": 4,
+    "upperAtlasPreserved": true
+  },
+  "coverage": {
+    "selected_polygons_union_bbox_lonlat": [
+      114.159713816,
+      22.306359611,
+      114.174273399,
+      22.328033321
+    ],
+    "official_anchors": [
+      {
+        "name": "Tai Kok Tsui",
+        "lonlat": [
+          114.16312085,
+          22.32090763
+        ],
+        "covered_by": "11-NW-19A",
+        "source_id": "GEO_PLACE_NAME.1509 / GEO_NAME_ID 2094"
+      },
+      {
+        "name": "Prince Edward Station",
+        "bbox_lonlat": [
+          114.16763341000001,
+          22.32344771000004,
+          114.16905291,
+          22.325867010000024
+        ],
+        "covered_by": "11-NW-14D",
+        "source_id": "mtr_venue_polygon.56"
+      },
+      {
+        "name": "Yau Ma Tei",
+        "lonlat": [
+          114.1691489,
+          22.31045962
+        ],
+        "covered_by": "11-NW-24B",
+        "source_id": "GEO_PLACE_NAME.259 / GEO_NAME_ID 2779"
+      }
+    ],
+    "official_anchor_sources": [
+      "https://portal.csdi.gov.hk/server/services/common/landsd_rcd_1648571595120_89752/MapServer/WFSServer",
+      "https://mapapi.hkmapservice.gov.hk/ogc/wfs/indoor/mtr_venue_polygon?"
+    ],
+    "coverage_note": "Connected core coverage for the three anchors and existing Mong Kok sheets. Does not cover the full requested 2.4 km × 2.9 km bbox."
+  },
+  "inputs": [
+    {
+      "sheet": "11-NW-14D",
+      "source_objectid": 2524,
+      "revision_date": "20260828",
+      "zip_bytes": 1903801883,
+      "sha256": "b56a9b82e15b817bff7cee054f72bf827da8634acfe17af267ae92e4201e8e8e",
+      "building_folders": 561,
+      "infrastructure_folders": 4,
+      "polygon_bbox_lonlat": [
+        114.16699308,
+        22.32261469,
+        114.174273103,
+        22.328033321
+      ]
+    },
+    {
+      "sheet": "11-NW-19A",
+      "source_objectid": 2539,
+      "revision_date": "20260717",
+      "zip_bytes": 1705926130,
+      "sha256": "8589a1a802ed12b789753936fb6d0fa03569a566f93c8cc83bb86ee71799793a",
+      "building_folders": 492,
+      "infrastructure_folders": 10,
+      "polygon_bbox_lonlat": [
+        114.159713816,
+        22.317195729,
+        114.166993839,
+        22.32261469
+      ]
+    },
+    {
+      "sheet": "11-NW-19B",
+      "source_objectid": 2540,
+      "revision_date": "20260828",
+      "zip_bytes": 2636016388,
+      "sha256": "d2b6351c6bf1b9e99f01febae0e23174b8c5049cc04db0cc97b53722c7a47f0c",
+      "building_folders": 954,
+      "infrastructure_folders": 10,
+      "polygon_bbox_lonlat": [
+        114.166993459,
+        22.317196334,
+        114.174273201,
+        22.322614968
+      ]
+    },
+    {
+      "sheet": "11-NW-19D",
+      "source_objectid": 2542,
+      "revision_date": "20260424",
+      "zip_bytes": 2088659069,
+      "sha256": "f081bfdeace9ee68247372cfe9f8d5c44b65283bae809a3a37303e7f3f799f9c",
+      "building_folders": 938,
+      "infrastructure_folders": 6,
+      "polygon_bbox_lonlat": [
+        114.166993839,
+        22.311777974,
+        114.1742733,
+        22.317196612
+      ]
+    },
+    {
+      "sheet": "11-NW-24B",
+      "source_objectid": 2552,
+      "revision_date": "20251222",
+      "zip_bytes": 1449436430,
+      "sha256": "42056ba9c154f2eaa197adc15ef6e0c18a1967a4f4ea2c9cdd6e0003bcba1907",
+      "building_folders": 813,
+      "infrastructure_folders": 5,
+      "polygon_bbox_lonlat": [
+        114.166994219,
+        22.306359611,
+        114.174273399,
+        22.311778252
+      ]
+    }
+  ],
+  "rebuild": {
+    "date": "2026-11-12",
+    "restoreTag": "codex/c3-before-full-rebuild-2026-11-11",
+    "downloadedSheets": [
+      "11-NW-14D",
+      "11-NW-19A",
+      "11-NW-24B"
+    ],
+    "sourceVerification": "Official index polygon bounds and revision dates matched before download; downloaded ZIP sizes and SHA-256 hashes match the original input records.",
+    "coverageChanged": false,
+    "validation": {
+      "cells": 122,
+      "models": 3793,
+      "originalPages": 436,
+      "identicalPages": 414,
+      "removedStreetOnlyPages": 22,
+      "glbBytes": 640619672,
+      "maxBoundsDeltaMetres": 0.045150098210704925,
+      "positionQuantizationBits": 14
+    },
+    "previousGlbBytes": 223087492
+  }
+}
