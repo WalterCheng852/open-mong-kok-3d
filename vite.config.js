@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
@@ -17,6 +18,8 @@ const lazyZstd = {
 
 export default defineConfig({
   base: './',
+  // The sharp building cells installed when Vite starts, so src/fpv/city.js never asks for one that is not there.
+  define: { __SHARP_CELLS__: JSON.stringify(readdirSync(new URL('./assets/real/', import.meta.url)).filter(name => name.endsWith('.glb'))) },
   server: { host: '127.0.0.1' },
   preview: { host: '127.0.0.1' },
   resolve: { alias: [{ find: /^three$/, replacement: 'three/webgpu' }] },

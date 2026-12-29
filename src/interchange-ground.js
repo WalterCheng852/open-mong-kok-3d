@@ -161,6 +161,8 @@ export function buildInterchangeGround(data, { polygons = [], solids = [], appro
         if (insideRing(x, z, area.outer) && !area.holes.some(h => insideRing(x, z, h))) inside = true;
       });
       G = Math.min(G, (inside ? -dEdge : dEdge) - .4);
+      // Surveyed footways and carriageways are paved, however the estimated road widths leave them.
+      if (G > -1 && (data.pavement?.inFoot(x, z) || data.pavement?.inRoad(x, z))) G = -1;
     }
     out.dScen = dScen; out.Z = Z; out.F = F; out.G = G; out.U = U; out.dcn = dcn; out.y = y;
     out.L = Math.min(F, G, Z);

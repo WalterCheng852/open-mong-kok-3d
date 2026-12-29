@@ -2,13 +2,14 @@
 // data/photo-spans.json (tools/build-photo-spans.mjs): each is cut along a level underside, keeping the photo above it.
 // Any other face the road mask drops keeps what is above HEADROOM, so no ragged triangle is left in a wall or a ramp.
 import * as THREE from 'three';
+import { undersideTone } from './underside.js';
 
 export const UNDERSIDE = 'photo-span-underside';
 // As the deck undersides in src/realcity.js, so both share one shader. One for each cell, so the renderer lets go of it
 // with the cell; made afresh because clone() drops the colour of a node material.
 function undersideMaterial() {
   const material = new THREE.MeshStandardNodeMaterial({ color: new THREE.Color(.42, .42, .43), roughness: .95 });
-  material.name = UNDERSIDE;
+  material.name = UNDERSIDE; material.colorNode = undersideTone();
   return material;
 }
 const HEADROOM = 5.1; // metres, as in tools/build-photo-spans.mjs

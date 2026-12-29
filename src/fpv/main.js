@@ -28,7 +28,7 @@ async function start() {
   installWebGLInstanceLimit(renderer); keepRenderPassDescriptors(renderer);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(86, 1, .25, 2600), voxels = createVoxels();
   let sharpness = 1; // falls in steps on a computer that cannot keep up, see pace()
-  const ratio = () => film ? 1 : sharpness * Math.min(devicePixelRatio, 1.5, Math.sqrt(2.6e6 / (innerWidth * innerHeight)));
+  const ratio = () => film ? 1 : sharpness * Math.min(devicePixelRatio, 1.5, Math.sqrt((coarse ? 2.6e6 : 3.8e6) / (innerWidth * innerHeight)));
   function resize() {
     if (!innerWidth || !innerHeight) return;
     renderer.setPixelRatio(ratio()); renderer.setSize(innerWidth, innerHeight);
@@ -39,7 +39,8 @@ async function start() {
   }
   addEventListener('resize', resize); resize();
 
-  const city = await createCity({ renderer, scene, camera, voxels: film ? undefined : voxels, onCell: voxels.add, onLoad: progress, radius: film ? 1500 : 600, sharpRadius: film ? 330 : 230, textureBudget: film ? 3.2e9 : 1.2e9 });
+  const city = await createCity({ renderer, scene, camera, voxels: film ? undefined : voxels, onCell: voxels.add, onLoad: progress, radius: film ? 1500 : 600, sharpRadius: film ? 330 : coarse ? 230 : 340, textureBudget: film ? 3.2e9 : 1.6e9 });
+  if (!coarse && !film) city.buildings?.setParallel(4);
   if (!coarse) city.shadow.set(true);
   const tour = createTour(), drone = createDrone(voxels);
 
@@ -88,6 +89,12 @@ async function start() {
   }
 
   tour.pose(0, camera); camera.updateMatrixWorld(); city.update(0);
+  function drawAll() {
+    const changed = [];
+    scene.traverse(o => { if (o.isLight || (o.visible && (!o.isMesh || !o.frustumCulled))) return; changed.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+    post.render();
+    for (const [o, visible, culled] of changed) { o.visible = visible; o.frustumCulled = culled; }
+  }
   const settled = () => { const { cells, stats } = city.buildings; return !stats.loading && !cells.some(c => !c.object && c.distance < stats.loadWithin && !(c.failedLevels.has('lite') || c.state === 'failed')); };
   const app = window.__fpv = { THREE, renderer, scene, camera, city, voxels, drone, tour, scan, post, glow, setMode, settled, get mode() { return mode; }, get clock() { return clock; }, set clock(v) { clock = v; } };
   if (film) { await (await import('./film.js')).createFilm(app); return; }
@@ -99,12 +106,20 @@ async function start() {
     progress(.7 + .3 * ready / wanted.length);
     await new Promise(r => setTimeout(r, 60));
   }
-  setMode('tour'); startScan(); stepScan(0); post.render();
+  // Then a few seconds for the sharp ones, so the flight does not open on soft walls. A slow line starts without them.
+  const blurred = c => c.object && c.fullWanted && c.level !== 'full' && !c.failedLevels.has('full') && Math.hypot(c.x - camera.position.x, c.z - camera.position.z) < 300;
+  for (const until = performance.now() + 6000; !coarse && performance.now() < until && city.buildings?.cells.some(blurred);) { city.stream(); await new Promise(r => setTimeout(r, 60)); }
+  setMode('tour'); startScan(); stepScan(0);
+  // The first second of frames uploads and compiles what was just loaded, in jerks: draw it behind the loading screen.
+  // The first of them draws everything there is, in view or not: a kind of car or street fixture that first came into
+  // view during the flight stopped it for up to a fifth of a second while its shader was built.
+  for (let i = 0; i < 45 && !document.hidden; i++) { city.stream(); city.update(1 / 60); if (i) post.render(); else drawAll(); await new Promise(requestAnimationFrame); }
   $('load').classList.add('done'); $('osd').hidden = false;
   const sound = app.sound = createSound($('sound'));
   $('sound').onclick = e => { sound.toggle(); e.currentTarget.blur(); };
   addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.metaKey && !e.ctrlKey) sound.toggle(); });
   let last = performance.now(), place = '', slow = 0, usual = 16;
+  const LEAD = 2, ahead = new THREE.Vector3(); // seconds: about what a sharp block takes to arrive
   // Smooth beats sharp: after a few seconds under about 48 frames a second, draw fewer pixels.
   function pace(ms) {
     if (ms > 200) return; // a tab that was away
@@ -125,7 +140,9 @@ async function start() {
     sound.update(dt, camera, speed, city.night, mode === 'tour');
     stepScan(dt); city.update(dt); glow.strength.value = .28 * city.night;
     if ((streamIn -= dt) <= 0) {
-      streamIn = .3; city.stream();
+      streamIn = .3;
+      if (mode === 'tour') tour.position(Math.min(clock + LEAD, tour.duration), ahead); else ahead.copy(camera.position).addScaledVector(drone.velocity, LEAD);
+      city.stream(ahead);
       const next = camera.position.y < 60 ? city.streetAt(camera.position.x, camera.position.z, 0) || '' : '旺角 Mong Kok';
       if (next !== place) $('place').textContent = place = next;
     }

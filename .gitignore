@@ -2,3 +2,6 @@ node_modules/
 dist/
 .DS_Store
 real-hd.tar
+# Sharp photos a person installs (npm run hd). The centre cells already in the repository stay tracked.
+assets/real/*.glb
+assets/real-sharp/

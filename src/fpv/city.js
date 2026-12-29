@@ -34,8 +34,8 @@ const mix = (a, b, t) => a + (b - a) * t;
 
 export async function createCity({ renderer, scene, camera, onCell = () => {}, onLoad = () => {}, radius = 600, sharpRadius = 230, textureBudget = 1.2e9, streetLife = 1, voxels }) {
   onLoad(.05);
-  const [roads, decks, pavement, lampPosts, trees, crossings, photoGaps, busStops, roadLines, stops, turns, arrows, boxes, marks, limits] = await Promise.all(
-    ['mongkok', 'elevated-drivable', 'hyd-pavement', 'hyd-lampposts', 'hyd-trees', 'td-crossings', 'photo-gaps', 'bus-stops', 'td-road-lines', 'stops', 'turns', 'td-turn-arrows', 'td-yellow-boxes', 'td-street-marks', 'speed-limits'].map(json));
+  const [roads, decks, pavement, lampPosts, trees, crossings, photoGaps, busStops, roadLines, stops, turns, arrows, boxes, marks, limits, photoSkirts] = await Promise.all(
+    ['mongkok', 'elevated-drivable', 'hyd-pavement', 'hyd-lampposts', 'hyd-trees', 'td-crossings', 'photo-gaps', 'bus-stops', 'td-road-lines', 'stops', 'turns', 'td-turn-arrows', 'td-yellow-boxes', 'td-street-marks', 'speed-limits', 'photo-skirts'].map(json));
   const data = markDecks(roads, decks);
   data.pavement = createHydPavement(pavement);
   data.crossingGaps = crossings?.stripes ? createCrossingGaps(crossings.stripes) : null;
@@ -45,12 +45,12 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   const hemi = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight();
   sun.position.copy(SUN).multiplyScalar(500);
   scene.background = new THREE.Color(); scene.fog = new THREE.FogExp2(0, .002);
-  const streetGlow = new THREE.PointLight(0xffe6cc, 0, 80, 1.4); // the street lamps near the camera, on the walls beside it
+  const streetGlow = new THREE.PointLight(0xffe6cc, 0, 80, .5); // the street lamps near the camera, on the walls beside it; a slow fall-off, or a wall two metres from it burns out
   scene.add(hemi, sun, sun.target, streetGlow);
   onLoad(.15);
 
   const index = await loadRealIndex();
-  const world = createWorld(data, index, photoGaps);
+  const world = createWorld(data, index, photoGaps, photoSkirts || {});
   scene.add(createLampLight(bakeLampLight(world.lampSpots, world.bounds, world.hit, data.roads)));
   onLoad(.4);
   const shadow = createSunShadow(renderer, sun, world.shade);
@@ -60,8 +60,8 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   const buildings = index && createRealCity(index, renderer, target, world.proceduralCells, data.sourceRoads || data.roads);
   buildings?.setLoadRadius(radius, sharpRadius);
   buildings?.sharp?.set(true); // sharper shopfronts in the central blocks, where they are installed
-  // A light checkout holds the sharp photos of the centre only; assets/real/available.json lists them.
-  const available = await fetch('./assets/real/available.json').then(r => r.json()).catch(() => null);
+  // A light checkout holds the sharp photos of the centre only; vite.config.js lists them. Without that list, try all.
+  const available = typeof __SHARP_CELLS__ === 'undefined' ? null : __SHARP_CELLS__;
   if (available && buildings) for (const cell of buildings.cells) if (cell.lite && !available.includes(cell.f)) cell.failedLevels.add('full');
   // Buildings hidden behind others are left out. Only voxels.js knows what is solid, so without it nothing is hidden.
   const occlusion = voxels && buildings && createOcclusion({ voxels, cells: buildings.cells, buildings: data.buildings, inRoad: data.pavement?.inRoad, shadow, sun, cell: index.cell });
@@ -115,7 +115,7 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
     for (const part of [walls, railings, kerbs, beds]) part.update(x, z);
     signs.update?.(x, z);
     streetGlow.position.set(x + Math.sin(heading) * 12, 10, z + Math.cos(heading) * 12);
-    streetGlow.intensity = 95 * night.value * Math.max(0, 1 - y / 45);
+    streetGlow.intensity = 6.5 * night.value * Math.max(0, 1 - y / 45);
     furniture.skyFollow(camera);
     // The far band of towers is painted for eyes in the street; from above it would stand there as a cut-out.
     skyline.update(camera, scene.background); skyline.mesh.visible = y < 45;
@@ -124,10 +124,11 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
     shadow.update(x, 0, z, heading, night.value === 1);
     occlusion?.update(camera, night.value);
   }
-  function stream() {
+  // `soon` (optional): where the camera is about to be, so that the photos there are sharp on arrival.
+  function stream(soon = null) {
     camera.getWorldDirection(facing);
     const heading = Math.atan2(facing.x, facing.z);
-    buildings?.update(camera.position.x, camera.position.z, heading, 0, null, heading);
+    buildings?.update(camera.position.x, camera.position.z, heading, 0, null, heading, soon);
   }
   return { data, world, buildings, occlusion, signals, life, shadow, setNight, update, stream, get night() { return night.value; }, streetAt: world.streetAt, trees: data.trees, lampPosts: data.lampPosts };
 }

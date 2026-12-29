@@ -15,6 +15,7 @@ import { keepPhotoIndices16Bit } from './stream-indices.js';
 import { abs, cameraPosition, diffuseColor, dot, float, floor, fract, Fn, fwidth, int, materialColor, materialReference, mix, normalWorld, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3, If, dFdx, dFdy } from 'three/tsl';
 import { night, overcast } from './world.js';
 import { groundTexture } from './ground-texture.js';
+import { undersideTone } from './underside.js';
 import { cutSpans, UNDERSIDE } from './photo-spans.js';
 import { CARRIAGEWAY_CUTS, collisionVariant, loadRealCollision } from './real-collision.js';
 
@@ -106,6 +107,7 @@ function roadCells(roads) {
 const soffitMaterial = new THREE.MeshStandardNodeMaterial({ color: new THREE.Color(.42, .42, .43), roughness: .95 });
 soffitMaterial.name = 'real-city-soffit';
 function deckSoffit(object, ordinals, overRoad) {
+  soffitMaterial.colorNode ||= undersideTone();
   const wanted = new Set(ordinals), positions = [], [a, b, c, edge, normal] = Array.from({ length: 5 }, () => new THREE.Vector3());
   object.updateMatrixWorld(true);
   let primitive = 0;
@@ -117,9 +119,13 @@ function deckSoffit(object, ordinals, overRoad) {
       if (Math.min(a.y, b.y, c.y) < 3.5 || Math.max(a.y, b.y, c.y) > 20) continue;
       normal.subVectors(b, a).cross(edge.subVectors(c, a)).normalize();
       if (normal.y < .7) continue;
-      // Only what a driver can be under: roofs beside the road need no underside. A large face may span the road itself.
+      // Only what a driver can be under: roofs beside the road need no underside. A large face may cross a road between
+      // its corners, so it is asked all over; its size alone turned podium roofs far from any road into brown ceilings.
       const span = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a));
-      if (span > ROAD_CELL * 2 || [a, b, c, edge.copy(a).add(b).add(c).divideScalar(3)].some(p => overRoad(p.x, p.z))) positions.push(a.x, a.y - .05, a.z, c.x, c.y - .05, c.z, b.x, b.y - .05, b.z);
+      const steps = Math.min(24, Math.ceil(span / ROAD_CELL));
+      let over = false;
+      for (let u = 0; u <= steps && !over; u++) for (let w = 0; w <= steps - u && !over; w++) over = overRoad(a.x + ((b.x - a.x) * u + (c.x - a.x) * w) / steps, a.z + ((b.z - a.z) * u + (c.z - a.z) * w) / steps);
+      if (over) positions.push(a.x, a.y - .05, a.z, c.x, c.y - .05, c.z, b.x, b.y - .05, b.z);
     }
   });
   if (!positions.length) return null;
@@ -218,7 +224,7 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
     new PerformanceObserver(list => { for (const e of list.getEntries()) trace.record('longtask', e.startTime, e.duration); }).observe({ type: 'longtask' });
   }
   const mobile = matchMedia('(any-pointer: coarse)').matches;
-  const maxParallel = mobile ? 1 : 2;
+  let maxParallel = mobile ? 1 : 2;
   const unloadMargin = mobile ? 25 : 80;
   // Mobile's 128 MB holds only two or three full Mong Kok cells, so a cell is releasable once past the zone's +30 m hysteresis; desktop keeps 75 to limit U-turn reloads.
   const RELEASE_MARGIN = mobile ? 30 : 75;
@@ -242,7 +248,7 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
   const gpuBudgetBytes = mobile ? GPU_TEXTURE_BUDGET.mobile : GPU_TEXTURE_BUDGET.desktop;
   let gpuBytes = 0, gpuReservedBytes = 0, gpuPeakBytes = 0, gpuUploadedBytes = 0, transcodeScale = 1, fast = false;
   let collisionTarget = null;
-  const sharp = mobile ? null : createSharpStreet(renderer, ktx2, index.cell);
+  const sharp = mobile ? null : createSharpStreet(renderer, ktx2, index.cell, maps => forgetMaps(maps));
   let dataSaver = false;
   let loading = 0, loadWithin = 340, fullWithin = mobile ? 110 : 200;
   const photoRadius = mobile ? 350 : 500, viewAhead = mobile ? 500 : 650;
@@ -388,7 +394,7 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
     const seen = smoothstep(.12, .4, blur.x.max(blur.y)).oneMinus(); // too fine to draw far away
     const streaks = texture(grainMap, vec2(wallAt.x.div(5), height.div(46))).b.mul(.55).add(.72), foot = smoothstep(0, 1.1, height).mul(.3).add(.7);
     const render = mix(vec3(.175, .168, .155), vec3(top), smoothstep(.09, .15, top)).mul(streaks).mul(foot).mul(mix(float(1), joint.mul(.2).add(.8), seen)).mul(night.mul(-.5).add(1));
-    const soffit = vec3(.15, .146, .138).mul(texture(grainMap, positionWorld.xz.div(11)).b.mul(.5).add(.75));
+    const soffit = undersideTone().mul(.45);
     return mix(mix(colour, render, blank.mul(upright)), soffit, under.mul(smoothstep(.05, .13, top).oneMinus()));
   };
   const windows = drawnWindows(), liteColour = lifted(surveyed(windows.color)), fullColour = lifted(surveyed(materialColor)), litGlow = glow.add(windows.light), fullGlow = glow.add(roomLight());
@@ -512,6 +518,8 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
         const original = o.material;
         if (original.name === UNDERSIDE) return;
         if (!materials.has(original)) {
+          // Flying along a street sees every wall at a slant, where plain filtering smears the photo into streaks.
+          if (original.map) original.map.anisotropy = mobile ? 2 : 8;
           const wall = facade(original.map, level === 'lite' && !!cell.lite);
           wall.userData.page = original.name; // which atlas page this is, for the sharp one that may replace it
           materials.set(original, wall);
@@ -588,6 +596,15 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
   const emptyMap = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
   emptyMap.needsUpdate = true;
 
+  function forgetMaps(maps) {
+    for (const state of renderer._nodes?.nodeBuilderCache.values() || []) {
+      for (const group of state.bindings) for (const binding of group.bindings) {
+        if (maps.has(binding.texture)) binding.texture = emptyMap;
+        if (binding.textureNode && maps.has(binding.textureNode.value)) binding.textureNode.value = emptyMap;
+      }
+    }
+  }
+
   function disposeObject(object) {
     sharp?.drop(object); // its ordinary pages go back on the walls first, so both are released
     const phase = trace?.start();
@@ -600,12 +617,7 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
         if (material.map) maps.add(material.map);
       }
     });
-    for (const state of renderer._nodes?.nodeBuilderCache.values() || []) {
-      for (const group of state.bindings) for (const binding of group.bindings) {
-        if (maps.has(binding.texture)) binding.texture = emptyMap;
-        if (binding.textureNode && maps.has(binding.textureNode.value)) binding.textureNode.value = emptyMap;
-      }
-    }
+    forgetMaps(maps);
     for (const geometry of geometries) {
       for (const attribute of [...Object.values(geometry.attributes), geometry.index]) {
         const array = attribute?.array || attribute?.data?.array;
@@ -643,14 +655,15 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
 
   // A place about to be seen from above (route-shot.js): its photo buildings arrive early and stay.
   let watched = null;
-  function update(x, z, heading = 0, speed = 0, route = null, viewHeading = heading) {
+  // `soon` is where the camera will be when a photo asked for now has arrived: sharp photos are kept round both places.
+  function update(x, z, heading = 0, speed = 0, route = null, viewHeading = heading, soon = null) {
     const wasFast = fast; fast = fastDetail(fast, speed);
     if (fast && !wasFast) for (const cell of cells) if (cell.lite && cell.requestLevel === 'full') cell.controller?.abort();
     const routed = route?.length > 0;
     const near = [];
     const lead = mobile ? 0 : Math.min(Math.abs(speed) * 3, 120) * Math.sign(speed);
     const aheadX = x + Math.sin(heading) * lead, aheadZ = z + Math.cos(heading) * lead;
-    detailPoint(x, z, heading, speed, mobile, detail);
+    if (soon) { detail.x = soon.x; detail.z = soon.z; } else detailPoint(x, z, heading, speed, mobile, detail);
     frameNo++; blockedCell = null;
     let ahead = null, hasPrefetch = false;
     for (const cell of cells) {
@@ -676,8 +689,8 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
         const level = offlineLevel(cell, cell.lite && !cell.failedLevels.has('lite') && (fullWithin === 0 || savesData(cell) || fast || !cell.fullWanted || !cell.object) ? 'lite' : 'full');
         if (cell.level !== level && !cell.failedLevels.has(level)) {
           // The real shopfronts beside the car sharpen straight after the light photos of its own block, not after the whole district.
-          const beside = cell.object && cell.fullWanted && level === 'full' && d < BESIDE;
-          near.push([beside ? d + BESIDE : cell.object ? detailD + loadWithin : d, cell, level, beside]);
+          const beside = cell.object && cell.fullWanted && level === 'full' && detailD < BESIDE;
+          near.push([beside ? detailD + BESIDE : cell.object ? detailD + loadWithin : d, cell, level, beside]);
         }
       }
       if (d >= loadWithin && (Number.isFinite(cell.viewDistance) || Number.isFinite(cell.routeDistance))) {
@@ -733,7 +746,7 @@ export function createRealCity(index, renderer, scene, proceduralCells, roads = 
     }
   }
 
-  return { update, cells, trace, watch(place) { watched = place; }, setDataSaver, setLoadRadius, sharp,
+  return { update, cells, trace, watch(place) { watched = place; }, setDataSaver, setLoadRadius, setParallel(n) { maxParallel = n; }, sharp,
     setCollisionTarget(target) {
       collisionTarget = target;
       if (target?.setRealCell) for (const cell of cells) if (cell.object && cell.collision) setCellCollision(cell, cell.collision);

@@ -11,10 +11,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { kerbCorners } from './kerbs.js';
 import { triangulate } from './hyd-pavement.js';
 import { groundTexture } from './ground-texture.js';
+import { undersideTone } from './underside.js';
 import { createSunShade } from './sun-shade.js';
 import {
   attribute, uv, vec2, vec3, float, floor, fract, step, smoothstep, mix, sin, dot, abs, min, max, fwidth,
-  positionWorld, texture, uniform,
+  normalWorld, positionWorld, texture, uniform,
 } from 'three/tsl';
 
 export const night = uniform(1); // 1 = night, 0 = day
@@ -246,7 +247,34 @@ function facadeMaterial() {
   return mat;
 }
 
-function createBuildings(footprints, material) {
+// The gaps worth drawing: not a sliver under 2 m thick (a wall outline, not a house), and of outlines the map stacks on
+// one spot only the tallest, or their walls flicker through each other.
+function standing(ids = [], buildings) {
+  const size = p => p.reduce((s, q, k) => { const c = p[(k + 1) % p.length]; s[0] += (q[0] * c[1] - c[0] * q[1]) / 2; s[1] += Math.hypot(c[0] - q[0], c[1] - q[1]); return s; }, [0, 0]);
+  const inside = ([x, z], p) => { let hit = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) hit = !hit; return hit; };
+  const wide = ids.filter(id => { const [area, round] = size(buildings[id].p); return Math.abs(area) * 2 / round >= 2; });
+  const middle = p => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length], tall = id => buildings[id].h ?? 0;
+  const covers = (big, id) => { const p = buildings[id].p, m = middle(p); return p.every(q => inside([q[0] + (m[0] - q[0]) * .15, q[1] + (m[1] - q[1]) * .15], buildings[big].p)); };
+  return new Set(wide.filter(id => !wide.some(other => other !== id && (tall(other) > tall(id) || (tall(other) === tall(id) && other < id)) && covers(other, id))));
+}
+
+// A building the survey has no model of stands between photographed neighbours for good, so nothing is drawn on it that
+// nobody saw: plain weathered render, a joint at every floor, streaks and a dirty foot.
+function plainMaterial() {
+  const seed = attribute('seed', 'float'), wall = attribute('wall', 'float'), p = uv(), grain = groundTexture();
+  const g = p.div(vec2(3.6, FLOOR_M)), blur = fwidth(g).max(1e-4), f = fract(g), rim = min(f, f.oneMinus());
+  const joint = smoothstep(0, blur.x.add(.006), rim.x).min(smoothstep(0, blur.y.add(.008), rim.y));
+  const seen = smoothstep(.12, .4, max(blur.x, blur.y)).oneMinus();
+  const streaks = texture(grain, vec2(p.x.div(7), p.y.div(46))).b.mul(.5).add(.75), foot = smoothstep(0, 1.4, p.y).mul(.25).add(.75);
+  const tone = mix(vec3(.38, .372, .355), vec3(.50, .48, .445), rand(vec2(seed, 2.71)));
+  const face = tone.mul(streaks).mul(foot).mul(mix(float(1), joint.mul(.22).add(.78), seen));
+  const roof = vec3(.24, .235, .22).mul(texture(grain, positionWorld.xz.div(9)).b.mul(.4).add(.8));
+  const mat = new THREE.MeshStandardNodeMaterial({ roughness: .92, metalness: 0 });
+  mat.colorNode = mix(roof, face, wall).mul(night.mul(-.45).add(1));
+  return mat;
+}
+
+function createBuildings(footprints, material, skirts = []) {
   const pos = [], nor = [], uvs = [], seed = [], wall = [], index = [];
   for (const { pts, h, seed: s } of footprints) {
     let u = 0;
@@ -268,6 +296,17 @@ function createBuildings(footprints, material) {
       const e2x = pts[c][0] - pts[a][0], e2z = pts[c][1] - pts[a][1];
       if (e1z * e2x - e1x * e2z > 0) index.push(base + a, base + b, base + c);
       else index.push(base + a, base + c, base + b);
+    }
+  }
+  // From the foot of a hanging photo wall straight down to the ground, seen from either side.
+  for (const [ax, ay, az, bx, by, bz] of skirts) {
+    const length = Math.hypot(bx - ax, bz - az), nx = -(bz - az) / length, nz = (bx - ax) / length, start = ax * nz - az * nx;
+    for (const side of [1, -1]) {
+      const base = pos.length / 3;
+      pos.push(ax, 0, az, bx, 0, bz, bx, by + .05, bz, ax, ay + .05, az);
+      uvs.push(start, 0, start + length, 0, start + length, by, start, ay);
+      for (let j = 0; j < 4; j++) { nor.push(nx * side, 0, nz * side); seed.push(.5); wall.push(1); }
+      if (side > 0) index.push(base, base + 1, base + 2, base, base + 2, base + 3); else index.push(base, base + 2, base + 1, base, base + 3, base + 2);
     }
   }
   const geo = new THREE.BufferGeometry();
@@ -492,8 +531,12 @@ function createGroundAndRoads(data) {
     structure(concrete, baseBox, p.x, y < 2.5 ? (y + 1) / 2 : y + .5, p.z, .3, y < 2.5 ? y + 1 : 1, length, dx, dy, dz);
     structure(steel, baseRail, p.x, y + 1.08, p.z, 1, length, 1, dx, dy, dz, true);
   }
-  const bridge = new THREE.Mesh(flatGeometry(bridgePos, bridgeUv, bridgeLane, bridgeIndex), roadMaterial);
-  bridge.name = 'elevated-roads'; bridge.renderOrder = -1;
+  // Ground roads write no depth because they lie in order on the plane. A deck stands in the city: without depth the
+  // concrete slab 3 cm below was painted over its asphalt.
+  const deckMaterial = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide });
+  for (const node of ['colorNode', 'emissiveNode', 'roughnessNode', 'normalNode']) deckMaterial[node] = roadMaterial[node];
+  const bridge = new THREE.Mesh(flatGeometry(bridgePos, bridgeUv, bridgeLane, bridgeIndex), deckMaterial);
+  bridge.name = 'elevated-roads';
   group.add(bridge);
   const collisionDeck = flatGeometry(bridgePos, bridgeUv, bridgeLane, sceneryIndex);
   const sceneryColliders = geometryCollisionCells([...sceneryGeometry, collisionDeck]);
@@ -502,6 +545,7 @@ function createGroundAndRoads(data) {
     if (!geometries.length) continue;
     const mesh = new THREE.Mesh(mergeGeometries(geometries), new THREE.MeshStandardNodeMaterial({ color: new THREE.Color(color, color, color), roughness: .85, metalness }));
     mesh.name = name; group.add(mesh);
+    if (name === 'bridge-concrete') mesh.material.colorNode = mix(vec3(color), undersideTone(), smoothstep(.55, .8, normalWorld.y.negate()));
     for (const geometry of geometries) geometry.dispose();
   }
   baseBox.dispose(); basePier.dispose(); baseRail.dispose();
@@ -696,8 +740,10 @@ export function createStreetLookup(data, chineseOnly = false, label = road => ro
 
 // `realIndex` (optional) lists the cells that have real photo-textured buildings. Procedural
 // buildings in those cells get their own mesh so each can be hidden once the real cell has loaded.
-export function createWorld(data, realIndex, photoGaps) {
-  const footprints = buildFootprints(data);
+export function createWorld(data, realIndex, photoGaps, photoSkirts = {}) {
+  const footprints = buildFootprints(data), gaps = standing(photoGaps?.gaps, data.buildings);
+  // Where neither the survey nor the map knows a height, a low block is the safe guess; a made-up tower is not.
+  for (const f of footprints) if (gaps.has(f.bi) && data.buildings[f.bi].h == null) f.h = Math.min(f.h, 8);
   const hit = createCollider(footprints), clearPole = fixtureClearance(data, hit);
   const group = new THREE.Group();
   const ground = createGroundAndRoads(data), shade = createSunShade(data, footprints, mapBounds(data), isSceneryRoad);
@@ -714,18 +760,19 @@ export function createWorld(data, realIndex, photoGaps) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(f);
   }
+  for (const key in photoSkirts) if (!groups.has(key)) groups.set(key, []);
   const material = facadeMaterial(), proceduralCells = new Map();
   // Buildings the survey models miss (whole) or hold above the street (a podium up to the model's base), drawn
   // while the photo cell replaces its stand-in: realcity.js shows userData.fill whenever it hides the stand-in.
-  const gaps = new Set(photoGaps?.gaps), podiums = new Map(photoGaps?.podiums), fillFootprints = [];
+  const plain = plainMaterial(), podiums = new Map(photoGaps?.podiums), fillFootprints = [];
   for (const [key, list] of groups) {
     const mesh = createBuildings(list, material);
     group.add(mesh);
     if (key === 'rest') continue;
     proceduralCells.set(key, mesh);
     const fills = list.flatMap(f => gaps.has(f.bi) ? [{ ...f, fill: true }] : podiums.has(f.bi) ? [{ ...f, h: Math.min(f.h, podiums.get(f.bi)), fill: true }] : []);
-    if (!fills.length) continue;
-    mesh.userData.fill = createBuildings(fills, material);
+    if (!fills.length && !photoSkirts[key]) continue;
+    mesh.userData.fill = createBuildings(fills, plain, photoSkirts[key]);
     mesh.userData.fill.visible = false;
     group.add(mesh.userData.fill);
     fillFootprints.push(...fills);

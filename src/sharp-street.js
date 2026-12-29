@@ -9,7 +9,7 @@ const BUDGET = 288 * 1024 * 1024; // on top of the ordinary cells; two streets' 
 const NEAR = 30, FAR = 65;        // metres from the edge of a block: load inside NEAR, drop beyond FAR
 const LEAD = 45;                  // metres ahead of the car that count as "here"
 
-export function createSharpStreet(renderer, ktx2, cellSize) {
+export function createSharpStreet(renderer, ktx2, cellSize, forget = () => {}) {
   const pages = new Map(), held = new Map(), half = cellSize / 2;
   let on = false, busy = null, bytes = 0, failed = 0;
   fetch(ROOT + 'index.json').then(r => r.ok ? r.json() : null).then(index => { for (const c of index?.cells || []) pages.set(c.k, c); }).catch(() => {});
@@ -19,6 +19,7 @@ export function createSharpStreet(renderer, ktx2, cellSize) {
     const list = held.get(object);
     if (!list) return;
     held.delete(object);
+    forget(new Set(list.map(l => l.map))); // a wall that arrives later must not start from a page that is gone
     for (const { material, base, map, size } of list) { material.map = base; map.dispose(); bytes -= size; }
   }
   // One page at a time: download, transcode in a worker, upload on a frame of its own, then swap.
