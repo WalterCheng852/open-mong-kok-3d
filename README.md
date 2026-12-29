@@ -5,6 +5,9 @@ Fly an FPV drone through a real 3D map of Mong Kok, Hong Kong, in your browser.
 
 ![Flight over Mong Kok](docs/cover.jpg)
 
+**[立即在瀏覽器試飛 Fly it now: open-mong-kok-3d.pages.dev](https://open-mong-kok-3d.pages.dev)**
+首次載入約需半分鐘。 The first load takes about half a minute.
+
 [影片 Watch the flight film](docs/open-mong-kok-3d.mp4)
 
 ## 三步開始 Quick start
