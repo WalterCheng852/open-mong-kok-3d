@@ -8,7 +8,7 @@ If you publish anything made with this map, keep this credit:
 
 | Files | Source | Terms |
 |---|---|---|
-| `assets/real*` (buildings) | Lands Department, [3D Visualisation Map (Individualised models)](https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1671676915450_88604), retrieved 11 and 13 November 2026 | [Open3Dhk terms](https://3d.map.gov.hk/download-api) |
+| `assets/real*` (buildings) | Lands Department, [3D Visualisation Map (Individualised models)](https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1671676915450_88604), retrieved 11 and 13 November and 29 December 2026 | [Open3Dhk terms](https://3d.map.gov.hk/download-api) |
 | `data/hyd-*.json`, `data/planter-walls.json`, name plates in `data/roadsigns-runtime.json` | Highways Department | [DATA.GOV.HK terms](https://data.gov.hk/en/terms-and-conditions) |
 | `data/td-*.json`, `data/speed-limits.json`, traffic signs in `data/roadsigns-runtime.json` | Transport Department | [DATA.GOV.HK terms](https://data.gov.hk/en/terms-and-conditions) |
 | `data/bus-stops.json` | The Kowloon Motor Bus Co. (1933) Ltd. | [DATA.GOV.HK terms](https://data.gov.hk/en/terms-and-conditions) |
