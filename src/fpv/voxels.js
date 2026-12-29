@@ -9,8 +9,11 @@ const SIDE = 32;
 export function createVoxels() {
   const chunks = new Map(), a = new THREE.Vector3();
   const key = (x, y, z) => (x + 512) * 1048576 + (z + 512) * 1024 + y;
+  // Answers come back in the order the cells were sent, so a queue is enough to match them.
+  const sent = [], summaries = new WeakMap();
   let waiting = 0, worker = null;
-  const merge = made => {
+  const merge = ({ chunks: made, seen }) => {
+    summaries.set(sent.shift(), seen);
     for (const [k, bits] of made) {
       const old = chunks.get(k);
       if (old) for (let i = 0; i < bits.length; i++) old[i] |= bits[i]; else chunks.set(k, bits);
@@ -39,7 +42,7 @@ export function createVoxels() {
       parts.push({ array: copy(source.array), stride: source.stride || 3, offset: position.offset || 0, scale: position.normalized && full ? 1 / full : 1,
         index: index && copy(index.array), matrix: mesh.matrixWorld.elements.slice() });
     });
-    waiting++;
+    waiting++; sent.push(object);
     if (worker) worker.postMessage(parts, [...copies.values()].map(c => c.buffer)); else merge(voxelise(parts));
   }
   // Distance to the nearest solid voxel centre within `reach`, and the way out of it.
@@ -57,5 +60,5 @@ export function createVoxels() {
     }
     return best;
   }
-  return { add, solid, clearance, get size() { return chunks.size; }, get waiting() { return waiting; } };
+  return { add, solid, clearance, summary: object => summaries.get(object), get size() { return chunks.size; }, get waiting() { return waiting; } };
 }

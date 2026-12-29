@@ -203,7 +203,7 @@ export function createTraffic(data, signals, { density = 1, seed = 852 } = {}) {
     // Eyes: whatever stands across the bonnet counts, whichever line it is on. Long waits end the politeness.
     if (!v.pass && !v.distant) {
       const cx = Math.floor(v.x / CELL), cz = Math.floor(v.z / CELL);
-      for (let gx = cx - 1; gx <= cx + 1; gx++) for (let gz = cz - 1; gz <= cz + 1; gz++) for (const o of grid.get(gx * 4096 + gz) || NOBODY) {
+      for (let gx = cx - 1; gx <= cx + 1; gx++) for (let gz = cz - 1; gz <= cz + 1; gz++) for (const o of grid.get(gx * 4096 + gz | 0) || NOBODY) {
         if (o === v || Math.abs(o.y - v.y) > 2) continue;
         const x = o.x - v.x, z = o.z - v.z, ahead = x * v.dx + z * v.dz, along = v.dx * o.dx + v.dz * o.dz;
         if (ahead <= .2 || along < -.5) continue;
@@ -228,7 +228,8 @@ export function createTraffic(data, signals, { density = 1, seed = 852 } = {}) {
   const CELL = 14, NOBODY = [], grid = new Map();
   function sort() {
     for (const list of grid.values()) list.length = 0;
-    for (const v of vehicles) { const k = Math.floor(v.x / CELL) * 4096 + Math.floor(v.z / CELL); (grid.get(k) || grid.set(k, []).get(k)).push(v); }
+    // `| 0`: the key stays a small integer, so looking it up allocates nothing.
+    for (const v of vehicles) { const k = Math.floor(v.x / CELL) * 4096 + Math.floor(v.z / CELL) | 0; (grid.get(k) || grid.set(k, []).get(k)).push(v); }
   }
   function enter(v, lane) { lane.here.push(v); v.lane = lane; }
   function leave(v) { const list = v.lane.here, i = list.indexOf(v); list[i] = list.at(-1); list.pop(); }
@@ -249,7 +250,7 @@ export function createTraffic(data, signals, { density = 1, seed = 852 } = {}) {
     front(v, e);
     // Streets change width between two mapped pieces, which moves the line sideways at once. Nobody drives like that:
     // the front wheels drift across to it, and only a real bend lets them turn further.
-    if (v.fx !== undefined) {
+    if (!Number.isNaN(v.fx)) { // NaN, not undefined: a field that once held a non-number allocates on every store
       const next = v.route[0], turning = next && v.lane.dx * next.dx + v.lane.dz * next.dz < .9 && v.lane.length - v.s < 14 || v.from && v.lane.dx * v.from.dx + v.lane.dz * v.from.dz < .9 && v.s < 14;
       const lx = e.x - v.fx, lz = e.z - v.fz, on = lx * v.lane.dx + lz * v.lane.dz, side = lx * v.lane.dz - lz * v.lane.dx, most = Math.abs(on) * (v.kind === 2 ? .14 : .2);
       if (!turning && Math.abs(side) > most && Math.abs(side) < 9) { const back = side - Math.sign(side) * most; e.x -= v.lane.dz * back; e.z += v.lane.dx * back; }
@@ -266,7 +267,7 @@ export function createTraffic(data, signals, { density = 1, seed = 852 } = {}) {
   function put(v, lane, slot, s) {
     v.slot = slot; v.s = s; v.from = null; v.route = []; v.speed = v.pull = v.wait = v.still = v.pass = 0; v.who = v.block = null; v.yields = false; v.claims = []; v.red = false;
     enter(v, lane); plan(v);
-    at(lane, s, slot, f); v.rx = f.x - lane.dx * v.base; v.rz = f.z - lane.dz * v.base; v.fx = undefined; settle(v);
+    at(lane, s, slot, f); v.rx = f.x - lane.dx * v.base; v.rz = f.z - lane.dz * v.base; v.fx = NaN; settle(v);
   }
   for (const lane of places) {
     const spacing = (SPACING[lane.road.k] || 78) / density;
@@ -275,7 +276,12 @@ export function createTraffic(data, signals, { density = 1, seed = 852 } = {}) {
       let kind = 0, pick = roll();
       while (pick > KINDS[kind].share && kind < 3) pick -= KINDS[kind++].share;
       if (kind === 2 && (slot || !(RANK[lane.road.k] >= 3))) kind = 3; // double-deckers stay on the main streets, along the kerb
-      const v = { id: vehicles.length, active: true, kind, ...KINDS[kind], pick: roll(), paint: roll(), top: 9 + roll() * 6, pace: .85 + roll() * .3 };
+      // Every field a vehicle will ever carry, here: an object grown property by property turns into a dictionary, and
+      // then each number stored into it (dozens a frame for thousands of vehicles) is a new allocation.
+      const { length, width, height, base, share } = KINDS[kind];
+      const v = { id: vehicles.length, active: true, kind, length, width, height, base, share, pick: roll(), paint: roll(), top: 9 + roll() * 6, pace: .85 + roll() * .3,
+        slot: 0, s: 0, speed: 0, pull: 0, wait: 0, still: 0, pass: 0, since: 0, x: 0, y: 0, z: 0, dx: 0, dz: 0, rx: 0, rz: 0, fx: NaN, fz: 0, heading: 0, away: 0, lod: 0,
+        lane: null, from: null, route: null, claims: null, who: null, block: null, behind: null, box: null, yields: false, red: false, distant: false };
       put(v, lane, slot, s); vehicles.push(v);
     }
   }

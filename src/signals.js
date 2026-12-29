@@ -24,6 +24,7 @@ export function signalCountdown(time, offset, phase) {
 // line, the light, the red-light rule and the traffic queue all use that line, so stopping at the paint is right.
 // Where only the crossing was surveyed, the line goes CROSSING_SETBACK before its first bar (a game value).
 const REACH = 25, CROSSING_SETBACK = 2;
+const DRAW = 400, REFRESH = 15; // metres: how far lights are drawn, and travel between rebuilds of that set
 export function alignApproaches(approaches, roadLines = [], stripes = []) {
   const lines = [];
   for (const [, code, p] of roadLines) {
@@ -141,7 +142,7 @@ export async function createSignals(data, clear = roadClearance(data), paint = {
           const x = a[0] + dx * along + dz * offset, z = a[1] + dz * along - dx * offset;
           if (approaches.some(p => p.junction === junction && p.dx * dx + p.dz * dz > .94 && Math.hypot(p.x - x, p.z - z) < width + 3)) continue;
           approaches.push({ id: approaches.length, junction, x, z, dx, dz, width, street: road.zh, road, sign: direction, seg: i, along,
-            phase: Math.abs(dz) >= Math.abs(dx) ? 0 : 1, shown: '' });
+            phase: Math.abs(dz) >= Math.abs(dx) ? 0 : 1, shown: '', slot: -1 });
         }
       }
     }
@@ -189,6 +190,44 @@ export async function createSignals(data, clear = roadClearance(data), paint = {
   const dim = [new THREE.Color(0x34110f), new THREE.Color(0x30230c), new THREE.Color(0x0b2c1b)];
   let time = 0;
   const stateAt = (a, at = time) => signalState(at, a.junction.offset, a.phase);
+  function light(a) {
+    const lit = a.shown === 'red' ? 0 : a.shown === 'amber' ? 1 : 2;
+    for (let c = 0; c < 3; c++) lamps.setColorAt(a.slot * 3 + c, (a.shown === 'redamber' ? c < 2 : c === lit) ? bright[c] : dim[c]);
+  }
+  // Only the lights near the eye are drawn: theirs move to the front of each buffer. As in near-instances.js, the
+  // mesh count stays put (r172 keys the pipeline by it) and only the geometry's instance count changes.
+  const meshes = [poles, boards, lamps];
+  for (const mesh of meshes) {
+    const geometry = new THREE.InstancedBufferGeometry();
+    for (const [name, attribute] of Object.entries(mesh.geometry.attributes)) geometry.setAttribute(name, attribute);
+    geometry.setIndex(mesh.geometry.index);
+    geometry.instanceCount = mesh.count;
+    mesh.geometry = geometry;
+    mesh.frustumCulled = false; // the set changes as the eye moves; an instance bounding sphere would go stale
+  }
+  const homes = meshes.map(mesh => mesh.instanceMatrix.array.slice());
+  let lastX = Infinity, lastZ = Infinity;
+  function cull(x, z) {
+    if (Math.hypot(x - lastX, z - lastZ) < REFRESH) return;
+    lastX = x; lastZ = z;
+    let n = 0;
+    for (const a of approaches) {
+      const m = a.id * 16, dx = homes[0][m + 12] - x, dz = homes[0][m + 14] - z;
+      a.slot = -1;
+      if (!poleSites[a.id] || dx * dx + dz * dz > DRAW * DRAW) continue;
+      a.slot = n;
+      for (let k = 0; k < 3; k++) {
+        const per = k === 2 ? 48 : 16;
+        for (let i = 0; i < per; i++) meshes[k].instanceMatrix.array[n * per + i] = homes[k][a.id * per + i];
+      }
+      light(a); n++;
+    }
+    for (let k = 0; k < 3; k++) {
+      meshes[k].geometry.instanceCount = k === 2 ? n * 3 : n; meshes[k].visible = n > 0;
+      meshes[k].instanceMatrix.needsUpdate = true;
+    }
+    lamps.instanceColor.needsUpdate = true;
+  }
   function update(dt) {
     time += dt;
     let changed = false;
@@ -196,8 +235,7 @@ export async function createSignals(data, clear = roadClearance(data), paint = {
       const state = stateAt(a);
       if (state === a.shown) continue;
       a.shown = state; changed = true;
-      const lit = state === 'red' ? 0 : state === 'amber' ? 1 : 2;
-      for (let c = 0; c < 3; c++) lamps.setColorAt(a.id * 3 + c, (state === 'redamber' ? c < 2 : c === lit) ? bright[c] : dim[c]);
+      if (a.slot >= 0) light(a);
     }
     if (changed) lamps.instanceColor.needsUpdate = true;
   }
@@ -213,8 +251,9 @@ export async function createSignals(data, clear = roadClearance(data), paint = {
     }
     return best;
   }
+  for (const a of approaches) a.slot = a.id; // all drawn until the first cull
   update(0);
-  return { group, junctions, approaches, poleSites, update, stateAt, approachFor, get time() { return time; },
+  return { group, junctions, approaches, poleSites, update, cull, stateAt, approachFor, get time() { return time; },
     countdownFor(x, z, dx, dz, y = 0) {
       const a = approachFor(x, z, dx, dz, y);
       if (!a || (x - a.x) * a.dx + (z - a.z) * a.dz > 0) return null;

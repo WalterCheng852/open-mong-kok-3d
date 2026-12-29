@@ -10,6 +10,7 @@ import { createVoxels } from './voxels.js';
 import { createDrone } from './drone.js';
 import { createTour } from './tour.js';
 import { createScan } from './scan.js';
+import { createSound } from './sound.js';
 
 const $ = id => document.getElementById(id), film = new URLSearchParams(location.search).has('film');
 const coarse = matchMedia('(any-pointer: coarse)').matches;
@@ -38,7 +39,7 @@ async function start() {
   }
   addEventListener('resize', resize); resize();
 
-  const city = await createCity({ renderer, scene, camera, onCell: voxels.add, onLoad: progress, radius: film ? 1500 : 600, sharpRadius: film ? 330 : 230, textureBudget: film ? 3.2e9 : 1.2e9 });
+  const city = await createCity({ renderer, scene, camera, voxels: film ? undefined : voxels, onCell: voxels.add, onLoad: progress, radius: film ? 1500 : 600, sharpRadius: film ? 330 : 230, textureBudget: film ? 3.2e9 : 1.2e9 });
   if (!coarse) city.shadow.set(true);
   const tour = createTour(), drone = createDrone(voxels);
 
@@ -100,6 +101,9 @@ async function start() {
   }
   setMode('tour'); startScan(); stepScan(0); post.render();
   $('load').classList.add('done'); $('osd').hidden = false;
+  const sound = app.sound = createSound($('sound'));
+  $('sound').onclick = e => { sound.toggle(); e.currentTarget.blur(); };
+  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.metaKey && !e.ctrlKey) sound.toggle(); });
   let last = performance.now(), place = '', slow = 0, usual = 16;
   // Smooth beats sharp: after a few seconds under about 48 frames a second, draw fewer pixels.
   function pace(ms) {
@@ -118,6 +122,7 @@ async function start() {
     }
     if (hour !== hourTo) { hour = Math.max(0, Math.min(1, hour + Math.sign(hourTo - hour) * dt / 3)); city.setNight(hour * hour * (3 - 2 * hour)); }
     camera.updateMatrixWorld();
+    sound.update(dt, camera, speed, city.night, mode === 'tour');
     stepScan(dt); city.update(dt); glow.strength.value = .28 * city.night;
     if ((streamIn -= dt) <= 0) {
       streamIn = .3; city.stream();

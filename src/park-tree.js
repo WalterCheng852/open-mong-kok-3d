@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { texture, vec3, mix } from 'three/tsl';
+import { float, mix, positionGeometry, smoothstep, texture, vec3 } from 'three/tsl';
 import { night } from './world.js';
 
 // The source trunk is about 0.8 m across under a 5.7 m crown. HyD's surveyed trees have a median trunk diameter of
@@ -34,15 +34,19 @@ export async function loadParkTree() {
     geometry.applyMatrix4(mesh.matrixWorld).translate(0, -bounds.min.y, 0).scale(1.35, .9, 1.35);
     const source = mesh.material, leaf = source.name.includes('Leaves');
     if (!leaf) slimTrunk(geometry);
+    geometry.computeBoundingBox();
+    const middle = geometry.boundingBox.getCenter(new THREE.Vector3()), half = geometry.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(.5);
     if (!geometry.attributes.normal) geometry.computeVertexNormals();
     const material = new THREE.MeshStandardNodeMaterial({ color: source.color, roughness: .95, side: leaf ? THREE.DoubleSide : THREE.FrontSide, alphaTest: leaf ? .45 : 0 });
-    const tint = vec3(...source.color.toArray()).mul(mix(1, .55, night));
-    if (leaf) {
-      source.map.anisotropy = 2;
-      material.colorNode = texture(source.map).rgb.mul(tint);
-      material.opacityNode = texture(source.map).a;
-    } else material.colorNode = tint;
-    parts.push({ geometry, material, name: leaf ? 'broadleaf-leaves' : 'broadleaf-branches' });
+    // Daylight colour and cover, shared with the far-tree cards (tree-impostor.js), which photograph them.
+    // The leaf picture is one flat, loud green, so only its outline is used. The colour is the olive of a Hong Kong
+    // street tree, darker inside and under the crown, where less sky gets in.
+    const depth = smoothstep(.35, 1, positionGeometry.sub(middle).div(half).length()).mul(smoothstep(-1.1, .7, positionGeometry.y.sub(middle.y).div(half.y)));
+    const albedo = leaf ? mix(vec3(.028, .043, .017), vec3(.126, .168, .058), depth) : vec3(...source.color.toArray());
+    const alpha = leaf ? texture(source.map).a : float(1);
+    if (leaf) source.map.anisotropy = 2;
+    material.colorNode = albedo.mul(mix(1, .55, night)); material.opacityNode = alpha;
+    parts.push({ geometry, material, albedo, alpha, name: leaf ? 'broadleaf-leaves' : 'broadleaf-branches' });
   });
   return parts;
 }

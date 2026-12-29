@@ -474,6 +474,8 @@ export function createInterchangeGround(data, options = {}) {
   // Night has almost no light on verge ground, so lift it with a faint emissive term: dark green, never black. Zero by day.
   grass.emissiveNode = vec3(.040, .060, .026).mul(patches).mul(night);
   grass.opacityNode = attribute('fade', 'float');
+  // Flat ground shows one face at a time, so three's second pass for see-through two-sided meshes only doubles draws.
+  concrete.forceSinglePass = grass.forceSinglePass = true;
   if (layout.concrete.index.length) group.add(groundMesh(layout.concrete, concrete, 'interchange-concrete'));
   if (layout.grass.index.length) group.add(groundMesh(layout.grass, grass, 'interchange-grass'));
 

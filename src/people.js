@@ -22,6 +22,23 @@ function clothWeight(mesh) {
   return 0;
 }
 
+// What stays on the GPU, in bytes: normals and colours at 8 bits. WebGPU wants those four wide, so the cloth weight
+// (0, 1 or 2, stored halved) rides in the colour's w. Positions stay Float32, and every pose shares one index.
+function pack(geometry) {
+  const { normal, color, cloth } = geometry.attributes, count = color.count;
+  const normals = new Int8Array(count * 4), colours = new Uint8Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    for (let c = 0; c < 3; c++) {
+      normals[i * 4 + c] = Math.round(normal.getComponent(i, c) * 127);
+      colours[i * 4 + c] = Math.round(color.getComponent(i, c) * 255);
+    }
+    colours[i * 4 + 3] = Math.round(cloth.getX(i) * 127.5);
+  }
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 4, true));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colours, 4, true));
+  geometry.deleteAttribute('cloth');
+}
+
 function bakeCharacter(gltf) {
   const root = gltf.scene, meshes = [], vertex = new THREE.Vector3();
   root.traverse(mesh => { if (mesh.isMesh) meshes.push(mesh); });
@@ -74,6 +91,8 @@ function bakeCharacter(gltf) {
     geometry.scale(scale, scale, scale); geometry.computeBoundingSphere();
   }
   mixer.stopAllAction(); mixer.uncacheRoot(root);
+  const { index } = idle.poses[0];
+  for (const geometry of [...idle.poses, ...walk.poses, ...wave.poses]) { pack(geometry); geometry.setIndex(index); }
   const materials = new Set();
   for (const mesh of meshes) { mesh.geometry.dispose(); materials.add(mesh.material); }
   for (const material of materials) material.dispose();
@@ -91,10 +110,12 @@ export async function loadPeople() {
   });
   // Replace (not multiply) cloth colours because the source GLBs have very dark base tones on some garments.
   // Omit vertexColors so Three.js does not multiply colorNode by the raw vertex colour a second time.
-  const cloth = attribute('cloth', 'float');
+  // One node for both: r172 takes an attribute's shader type from whoever reads it first, so reading `color` as vec3
+  // anywhere would lose its w.
+  const colour = attribute('color', 'vec4'), cloth = colour.w.mul(2);
   const isTop = step(.5, cloth).mul(step(cloth, 1.5)), isBot = step(1.5, cloth);
   const material = new THREE.MeshStandardNodeMaterial({ roughness: .85, side: THREE.DoubleSide });
-  material.colorNode = mix(mix(attribute('color', 'vec3'), attribute('topTint', 'vec3'), isTop), attribute('botTint', 'vec3'), isBot);
+  material.colorNode = mix(mix(colour.xyz, attribute('topTint', 'vec3'), isTop), attribute('botTint', 'vec3'), isBot);
   // Shopfronts light the footway at night; without a share of that light people there are black cut-outs.
   material.emissiveNode = material.colorNode.mul(night.mul(.12));
   return {

@@ -1,6 +1,7 @@
 // Sourced landcover polygons, including holes, sit below roads.
 import * as THREE from 'three';
 import { loadParkTree } from './park-tree.js';
+import { createTreeImpostors } from './tree-impostor.js';
 import { vec3, positionWorld, mx_noise_float, mix, sin, time, fract, uv, step, texture, smoothstep } from 'three/tsl';
 import { groundTexture } from './ground-texture.js';
 import { wet, night } from './world.js';
@@ -64,12 +65,12 @@ function segmentGap(x, z, a, b) {
   return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t);
 }
 
-const TREE_RANGE = 180, MAX_TREES = 1500;
+const RANGE = 180, TREE_RANGE = 130, MAX_TREES = 1500; // fences and rails; whole tree models, cards beyond
 
 // HyD's surveyed roadside trees (data.trees), deterministic planting inside parks, and Hong Kong
 // metal/concrete boundaries; these are visual only. `clear(x, z, bottom, top, radius)` says whether a tree part is
 // free of buildings and bridge decks.
-export async function createBoundaries(polygons, data, clear = () => true) {
+export async function createBoundaries(polygons, data, clear = () => true, renderer) {
   const group = new THREE.Group(); group.name = 'landcover-boundaries';
   const [south, west, north, east] = data.bbox;
   const xScale = Math.cos(data.origin.lat * Math.PI / 180) * 111320;
@@ -90,7 +91,8 @@ export async function createBoundaries(polygons, data, clear = () => true) {
   const pitch = batch(new THREE.PlaneGeometry(1, 1), fence([.035, .09, .065]));
   const rail = batch(new THREE.PlaneGeometry(1, 1), fence([.25, .27, .28]));
   const panels = batch(new THREE.BoxGeometry(1, 1, 1), green), caps = batch(new THREE.BoxGeometry(1, 1, 1), white);
-  const treeBatches = (await loadParkTree()).map(p => { const b = batch(p.geometry, p.material); b.name = p.name; return b; });
+  const parkTree = await loadParkTree();
+  const treeBatches = parkTree.map(p => { const b = batch(p.geometry, p.material); b.name = p.name; return b; });
   const matrix = new THREE.Matrix4(), rotation = new THREE.Quaternion(), v = new THREE.Vector3(), scale = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   function add(b, x, y, z, sx, sy, sz, angle = 0, tree = -1) {
     rotation.setFromAxisAngle(up, angle); matrix.compose(v.set(x, y, z), rotation, scale.set(sx, sy, sz));
@@ -178,6 +180,8 @@ export async function createBoundaries(polygons, data, clear = () => true) {
   const parks = trees.splice(survey.planted).sort((a, b) => a.gap - b.gap);
   trees.push(...parks.slice(0, MAX_TREES));
   trees.forEach((t, i) => { for (const b of treeBatches) add(b, t.x, 0, t.z, t.size, t.tall, t.size, t.angle, i); });
+  const cards = await createTreeImpostors(renderer, parkTree, trees);
+  group.add(cards.mesh);
   for (const b of batches) {
     const instances = new THREE.InstancedBufferGeometry();
     for (const [name, attribute] of Object.entries(b.geometry.attributes)) instances.setAttribute(name, attribute);
@@ -191,15 +195,18 @@ export async function createBoundaries(polygons, data, clear = () => true) {
     b.mesh.name = b.name || 'boundary'; group.add(b.mesh);
   }
   let limit = MAX_TREES, lastX = Infinity, lastZ = Infinity;
-  function update(x, z) {
+  function update(x, z, y = 0) {
+    cards.eye.value.set(x, y, z);
     if (Math.hypot(x - lastX, z - lastZ) < 10) return;
     lastX = x; lastZ = z;
     // Dense slopes hold more trees in range than a tier may draw: keep the nearest `limit`.
-    const near = trees.map(t => Math.hypot(t.x - x, t.z - z)).filter(d => d < TREE_RANGE).sort((a, b) => a - b);
-    const reach = near.length > limit ? near[limit] : TREE_RANGE;
+    const near = trees.map(t => Math.hypot(t.x - x, t.z - z)).filter(d => d < TREE_RANGE + 10).sort((a, b) => a - b);
+    // 10 m to spare: the eye moves that far before the set is rebuilt, and the hand-over must stay inside it.
+    const reach = near.length > limit ? near[limit] : TREE_RANGE + 10;
+    cards.end.value = reach - 10;
     for (const b of batches) {
       let count = 0;
-      for (const record of b.records) if (Math.hypot(record.x - x, record.z - z) < (record.tree < 0 ? TREE_RANGE : reach)) b.mesh.setMatrixAt(count++, record.matrix);
+      for (const record of b.records) if (Math.hypot(record.x - x, record.z - z) < (record.tree < 0 ? RANGE : reach)) b.mesh.setMatrixAt(count++, record.matrix);
       b.mesh.geometry.instanceCount = count; b.mesh.visible = count > 0; b.mesh.instanceMatrix.needsUpdate = true;
     }
   }

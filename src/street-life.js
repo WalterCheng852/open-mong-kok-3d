@@ -8,7 +8,7 @@ import { loadPeople } from './people.js';
 import { createFootways, createStrollers } from './street-crowd.js';
 import { createCrossers } from './crossers.js';
 
-const DETAIL = 60, PEOPLE_NEAR = 26, PARKED_STEP = 12, ROOM = .72; // metres
+const DETAIL = 60, DISTANT = 170, PEOPLE_NEAR = 26, PARKED_STEP = 12, ROOM = .72; // metres
 
 export async function createStreetLife(data, signals, { reflections = null, stripes, busy = 1 } = {}) {
   const mobile = globalThis.matchMedia?.('(any-pointer: coarse)').matches, group = new THREE.Group();
@@ -22,9 +22,11 @@ export async function createStreetLife(data, signals, { reflections = null, stri
   group.add(fleet.group, parked.group, crowd.group);
 
   const view = new THREE.Frustum(), matrix = new THREE.Matrix4(), ball = new THREE.Sphere(new THREE.Vector3()), spot = { x: 0, z: 0, heading: 0, moving: true };
-  const eye = new THREE.Vector3(), around = [], walkers = []; let clock = 600, px = Infinity, pz = Infinity, first = true;
+  const eye = new THREE.Vector3(), around = [], walkers = []; let clock = 600, px = Infinity, py = 0, pz = Infinity, first = true;
+  // Not Math.hypot, and comparisons rather than a difference: both of those allocate, thousands of times a frame.
+  const dist = (x, y, z) => Math.sqrt(x * x + y * y + z * z), byAway = (a, b) => a.away < b.away ? -1 : a.away > b.away ? 1 : 0;
   const sees = (x, y, z, r) => { ball.center.set(x, y, z); ball.radius = r; return view.intersectsSphere(ball); };
-  const seen = (x, z) => Math.hypot(x - eye.x, z - eye.z) < 500 + eye.y * 3 && sees(x, 1, z, 8);
+  const seen = (x, z) => dist(x - eye.x, 0, z - eye.z) < 500 + eye.y * 3 && sees(x, 1, z, 8);
 
   function update(dt, camera) {
     clock += dt;
@@ -35,17 +37,19 @@ export async function createStreetLife(data, signals, { reflections = null, stri
     const reach = Math.min(1500, 520 + eye.y * 6);
     fleet.begin(); around.length = 0;
     for (const v of traffic.vehicles) {
-      v.away = Math.hypot(v.x - eye.x, v.y - eye.y, v.z - eye.z);
+      v.away = dist(v.x - eye.x, v.y - eye.y, v.z - eye.z);
       if (v.away < reach && sees(v.x, 1.5, v.z, v.away < 70 ? 24 : 10)) around.push(v); // the wide margin keeps shadows and headlamps from just outside the picture
     }
-    around.sort((a, b) => a.away - b.away);
-    for (const v of around) { v.far = v.away > (v.far ? DETAIL - 8 : DETAIL); fleet.draw(v, v.far); }
+    around.sort(byAway);
+    // Each step holds on a little on the way back, so a vehicle at a boundary does not flicker between two shapes.
+    for (const v of around) { v.lod = v.away > (v.lod === 2 ? DISTANT - 12 : DISTANT) ? 2 : v.away > (v.lod ? DETAIL - 8 : DETAIL) ? 1 : 0; fleet.draw(v, v.lod); }
     fleet.end();
-    if (Math.hypot(eye.x - px, eye.z - pz) > PARKED_STEP) {
-      px = eye.x; pz = eye.z;
+    if (Math.hypot(eye.x - px, eye.z - pz) > PARKED_STEP || Math.abs(eye.y - py) > PARKED_STEP) {
+      px = eye.x; py = eye.y; pz = eye.z;
       for (const p of parking) p.away = Math.hypot(p.x - px, p.z - pz);
       const near = parking.filter(p => p.away < 700).sort((a, b) => a.away - b.away);
-      parked.begin(); for (const p of near) { p.y = 0; parked.draw(p, p.away > 34); } parked.end();
+      // The stand-in goes by the distance from the eye, height and all: from high up even the street below is far off.
+      parked.begin(); for (const p of near) { p.y = 0; parked.draw(p, dist(p.away, eye.y, 0) > DISTANT ? 2 : p.away > 34 ? 1 : 0); } parked.end();
     }
     crowd.begin();
     if (eye.y < 95) {

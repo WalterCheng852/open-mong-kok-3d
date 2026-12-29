@@ -27,4 +27,7 @@ footer a { color: inherit; }
 .stick i { position: absolute; left: 38px; top: 38px; width: 48px; height: 48px; border-radius: 50%; background: #ffffffd9; }
 #stickL { left: max(22px, env(safe-area-inset-left)); } #stickR { right: max(22px, env(safe-area-inset-right)); }
 @media (any-pointer: coarse) { kbd { display: none; } #osd[data-mode=fly] .stick, #osd[data-mode=acro] .stick { display: block; } button { padding: 0 10px; } }
-@media (max-width: 760px) { nav { max-width: calc(100vw - 16px); overflow-x: auto; } #keys { padding: 0 20px; } }
+/* A phone on its side: the row of buttons reaches under the sticks, so they sit above it. */
+@media (max-width: 900px) and (any-pointer: coarse) { .stick { bottom: 100px; } }
+/* Six buttons do not fit a narrow screen in one row: two rows of three, with the sticks and the key hint above them. */
+@media (max-width: 760px) { nav { display: grid; grid-template-columns: repeat(3, auto); width: max-content; max-width: calc(100vw - 16px); } #keys { bottom: 144px; padding: 0 20px; } .stick { bottom: 144px; } #osd:is([data-mode=fly], [data-mode=acro]) #keys { bottom: 280px; } }

@@ -144,7 +144,7 @@ export function createStrollers(footways, busyAt = () => 1) {
     return out;
   }
 
-  const at = { x: 0, z: 0, heading: 0, moving: true }, found = [], byAway = (a, b) => a.away - b.away;
+  const at = { x: 0, z: 0, heading: 0, moving: true }, found = [], byAway = (a, b) => a.away < b.away ? -1 : a.away > b.away ? 1 : 0; // a difference would allocate a number per call
   // The nearest people within `radius`, nearest first.
   function nearest(x, z, clock, radius, turnout = 1) {
     found.length = 0;
@@ -153,7 +153,7 @@ export function createStrollers(footways, busyAt = () => 1) {
       for (const person of walk.people) {
         if (person.rank > turnout) continue;
         place(person, clock - (person.slot?.lag || 0), at);
-        person.away = Math.hypot(at.x - x, at.z - z);
+        const ax = at.x - x, az = at.z - z; person.away = Math.sqrt(ax * ax + az * az); // Math.hypot allocates
         if (person.away < radius) found.push(person);
       }
     }

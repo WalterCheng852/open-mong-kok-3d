@@ -26,11 +26,13 @@ import { createKerbs } from '../kerbs.js';
 import { createRoadBeds } from '../road-beds.js';
 import { bakeLampLight, createLampLight } from '../lamp-light.js';
 import { createStreetLife } from '../street-life.js';
+import { packMesh } from '../pack-mesh.js';
+import { createOcclusion } from '../occlusion.js';
 
 const json = name => fetch(`./data/${name}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
 const mix = (a, b, t) => a + (b - a) * t;
 
-export async function createCity({ renderer, scene, camera, onCell = () => {}, onLoad = () => {}, radius = 600, sharpRadius = 230, textureBudget = 1.2e9, streetLife = 1 }) {
+export async function createCity({ renderer, scene, camera, onCell = () => {}, onLoad = () => {}, radius = 600, sharpRadius = 230, textureBudget = 1.2e9, streetLife = 1, voxels }) {
   onLoad(.05);
   const [roads, decks, pavement, lampPosts, trees, crossings, photoGaps, busStops, roadLines, stops, turns, arrows, boxes, marks, limits] = await Promise.all(
     ['mongkok', 'elevated-drivable', 'hyd-pavement', 'hyd-lampposts', 'hyd-trees', 'td-crossings', 'photo-gaps', 'bus-stops', 'td-road-lines', 'stops', 'turns', 'td-turn-arrows', 'td-yellow-boxes', 'td-street-marks', 'speed-limits'].map(json));
@@ -61,11 +63,13 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   // A light checkout holds the sharp photos of the centre only; assets/real/available.json lists them.
   const available = await fetch('./assets/real/available.json').then(r => r.json()).catch(() => null);
   if (available && buildings) for (const cell of buildings.cells) if (cell.lite && !available.includes(cell.f)) cell.failedLevels.add('full');
+  // Buildings hidden behind others are left out. Only voxels.js knows what is solid, so without it nothing is hidden.
+  const occlusion = voxels && buildings && createOcclusion({ voxels, cells: buildings.cells, buildings: data.buildings, inRoad: data.pavement?.inRoad, shadow, sun, cell: index.cell });
 
   const reflections = createStreetEnvironment(renderer);
   reflections.light(false);
   const landcover = await createLandcover(reflections.texture);
-  const boundaries = await createBoundaries(landcover.polygons, data, (x, z, bottom, top, r) => !world.hit(x, z) && world.clearBridge(x, z, bottom, top, r));
+  const boundaries = await createBoundaries(landcover.polygons, data, (x, z, bottom, top, r) => !world.hit(x, z) && world.clearBridge(x, z, bottom, top, r), renderer);
   boundaries.setLimit(1500);
   onLoad(.55);
   const walls = await createPlanterWalls(data), railings = await createRailings(data);
@@ -77,6 +81,8 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   const noEntry = createNoEntry(data, clearPole);
   const interchange = createInterchangeGround(data, { polygons: landcover.polygons, solids: world.sceneryColliders, approaches: signals.approaches, walls: walls.layout.segments, ends: ends.blocks });
   const paint = createRoadMarks(data, stops, signals.approaches, turns, limits?.segments || [], arrows?.marks, boxes?.boxes, marks?.marks, roadLines?.lines, crossings?.stripes);
+  for (const name of ['bridge-concrete', 'bridge-steel']) { const mesh = world.group.getObjectByName(name); if (mesh) packMesh(mesh); }
+  for (const mesh of [paint, ...interchange.group.children]) if (mesh.isMesh) packMesh(mesh);
   scene.add(world.group, landcover.group, boundaries.group, walls.group, railings.group, kerbs.group, beds.group, ends.group, skyline.mesh, signs, furniture.group, signals.group, noEntry.group, interchange.group, paint);
   const life = streetLife > 0 ? await createStreetLife(data, signals, { reflections: reflections.texture, stripes: crossings?.stripes, busy: streetLife }) : null;
   if (life) scene.add(life.group);
@@ -104,7 +110,7 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
   function update(dt) {
     const { x, y, z } = camera.position, heading = (camera.getWorldDirection(facing), Math.atan2(facing.x, facing.z));
     signals.update(dt); life?.update(dt, camera);
-    boundaries.update(x, z);
+    boundaries.update(x, z, y); signals.cull(x, z);
     for (const set of props) set.update(x, z);
     for (const part of [walls, railings, kerbs, beds]) part.update(x, z);
     signs.update?.(x, z);
@@ -116,11 +122,12 @@ export async function createCity({ renderer, scene, camera, onCell = () => {}, o
     // Haze thins with height, as it does when looking down on a city instead of along it.
     scene.fog.density = mix(mix(.0014, .0032, night.value), mix(.00026, .00065, night.value), Math.min(1, Math.max(0, (y - 10) / 110)));
     shadow.update(x, 0, z, heading, night.value === 1);
+    occlusion?.update(camera, night.value);
   }
   function stream() {
     camera.getWorldDirection(facing);
     const heading = Math.atan2(facing.x, facing.z);
     buildings?.update(camera.position.x, camera.position.z, heading, 0, null, heading);
   }
-  return { data, world, buildings, signals, life, shadow, setNight, update, stream, get night() { return night.value; }, streetAt: world.streetAt, trees: data.trees, lampPosts: data.lampPosts };
+  return { data, world, buildings, occlusion, signals, life, shadow, setNight, update, stream, get night() { return night.value; }, streetAt: world.streetAt, trees: data.trees, lampPosts: data.lampPosts };
 }

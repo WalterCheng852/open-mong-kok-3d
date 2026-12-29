@@ -26,7 +26,7 @@ npm run dev
 | 轉向 Turn | `A` `D` | `A` `D` |
 | 升降 Up / down | `Space` `Shift` | `W` `S`（油門 throttle） |
 
-`1` 導覽 Tour · `2` 飛行 Fly · `3` 手動 Acro · `N` 日夜 Day / night · `B` 掃描 Scan
+`1` 導覽 Tour · `2` 飛行 Fly · `3` 手動 Acro · `N` 日夜 Day / night · `B` 掃描 Scan · `M` 聲音 Sound
 遊戲手掣、可當 USB 手掣使用的遙控器（Mode 2）及觸控螢幕亦有支援。
 Gamepads, radios in USB joystick mode (Mode 2) and touch screens are wired up; no physical radio has been tested yet.
 
@@ -38,6 +38,8 @@ Gamepads, radios in USB joystick mode (Mode 2) and touch screens are wired up; n
   Carriageways, footways, road paint, crossings, railings, signs, lamp posts, roadside trees and signal positions
 - 日間與夜晚，街燈的光按每枝燈的實際位置計算
   Day and night, with the light of the street lamps worked out from where each one stands
+- 旋翼、風聲和街聲由程式即時合成，沒有音效檔
+  Rotor, wind and street sound, synthesised as you fly, with no audio files
 - 會看交通燈的車流、泊車和行人。這部分是模擬，不是真實記錄；傳入 `streetLife: 0` 便只有地圖
   Traffic that obeys the signals, parked cars and people. These are made up, not recorded; pass `streetLife: 0` for the bare map
 
@@ -71,6 +73,20 @@ Metres: `x` east, `z` south, `y` up; origin 22.3170, 114.1695.
 
 `three` 固定於 0.172.0，部分效果使用該版本的內部結構。
 `three` is pinned to 0.172.0 because some effects rely on that version's internals.
+
+## 流暢的做法 How it stays smooth
+
+- **剔除 Culling**：鏡頭外的東西不畫；被大樓完全擋住的建築也不畫（`src/occlusion.js`，要把 `voxels` 傳入 `createCity()`，做法見 `src/fpv/main.js`）
+  Nothing outside the picture is drawn, nor buildings fully hidden behind others (needs `voxels`, as `src/fpv/main.js` passes it)
+- **細節分級 Level of detail**：車輛分三級，遠處的樹是由樹木模型即場拍成的圖卡（`src/tree-impostor.js`）
+  Vehicles come in three levels; far trees are cards photographed from the tree model at start-up
+- **合併與壓縮 Batching and packing**：同類物件一次過繪製，法線和顏色以 8 位元儲存
+  Like things are drawn together; normals and colours take 8 bits
+- **預先計算 Baking**：大樓陰影和街燈的光在載入時算好
+  Building shade and street-lamp light are worked out once, while loading
+
+`node tools/occlusion-check.mjs <網址 url>` 逐點比對剔除前後的畫面，任何分別都會報錯。
+It compares pictures with and without hidden buildings and fails on any difference.
 
 ## 重新渲染影片 Render the film again
 
