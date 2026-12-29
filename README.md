@@ -43,8 +43,8 @@ Gamepads, radios in USB joystick mode (Mode 2) and touch screens are wired up; n
 - 會看交通燈的車流、泊車和行人。這部分是模擬，不是真實記錄；傳入 `streetLife: 0` 便只有地圖
   Traffic that obeys the signals, parked cars and people. These are made up, not recorded; pass `streetLife: 0` for the bare map
 
-這個版本附帶全區的輕量貼圖，以及旺角中心的清晰貼圖。要全區清晰貼圖（約 1.8 GB）：
-This repository holds light textures for the whole area and sharp ones for the centre. For sharp textures everywhere (about 1.8 GB):
+這個版本附帶全區的輕量貼圖，以及旺角中心和導覽路線旁的清晰貼圖。要全區清晰貼圖（約 1.8 GB）：
+This repository holds light textures for the whole area and sharp ones for the centre and along the tour. For sharp textures everywhere (about 1.8 GB):
 
 ```bash
 npm run hd
