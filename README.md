@@ -5,7 +5,7 @@ Fly an FPV drone through a real 3D map of Mong Kok, Hong Kong, in your browser.
 
 ![Flight over Mong Kok](docs/cover.jpg)
 
-**[立即在瀏覽器試飛 Fly it now: open-mong-kok-3d.pages.dev](https://open-mong-kok-3d.pages.dev)**
+**[立即在瀏覽器試飛 Fly it now: openmongkok.waltercheng852.com](https://openmongkok.waltercheng852.com)**
 首次載入約需半分鐘。 The first load takes about half a minute.
 
 [影片 Watch the flight film](docs/open-mong-kok-3d.mp4)
@@ -35,8 +35,8 @@ Gamepads, radios in USB joystick mode (Mode 2) and touch screens are wired up; n
 
 ## 地圖內容 What is in the map
 
-- 306 格 × 150 米的實景建築，由旺角、油麻地、太子至大角咀一帶
-  306 cells of 150 m with photo-textured buildings around Mong Kok, Yau Ma Tei, Prince Edward and Tai Kok Tsui
+- 312 格 × 150 米的實景建築，由旺角、油麻地、太子至大角咀一帶
+  312 cells of 150 m with photo-textured buildings around Mong Kok, Yau Ma Tei, Prince Edward and Tai Kok Tsui
 - 路面、行人路、標線、過路處、欄杆、路牌、街燈（4,342 枝）、路旁樹木（2,802 棵）、交通燈位置
   Carriageways, footways, road paint, crossings, railings, signs, lamp posts, roadside trees and signal positions
 - 日間與夜晚，街燈的光按每枝燈的實際位置計算
