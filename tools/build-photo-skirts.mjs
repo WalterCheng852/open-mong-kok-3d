@@ -52,7 +52,8 @@ function triangles(file) {
 
 const cells = new Map();
 for (const root of ['assets/real-lite/', 'assets/real-additions/']) for (const cell of JSON.parse(fs.readFileSync(root + 'index.json')).cells) {
-  (cells.get(cell.k) || cells.set(cell.k, []).get(cell.k)).push(root + cell.f);
+  const key = cell.ix + ',' + cell.iz; // the place, whichever of its files a building came in
+  (cells.get(key) || cells.set(key, []).get(key)).push(root + cell.f);
 }
 const low = new Float32Array(W * W).fill(Infinity), high = new Float32Array(W * W).fill(-Infinity), walls = [];
 const index = (x, z) => Math.floor((z - Z0) / G) * W + Math.floor((x - X0) / G);
@@ -155,6 +156,12 @@ while (next.size) {
     for (let t = 0; t < parts; t++) { const p = at(t), q = at(t + 1); if (!slopes((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) || onRoad((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)) { close(); continue; } if (run) run[1] = q; else run = [p, q]; }
     close();
   }
+}
+// Single buildings whose own foot is known edge by edge from the survey models: too near the ground on one side for the rules above.
+for (const edges of Object.values(JSON.parse(fs.readFileSync('tools/photo-feet.json')).feet)) for (const e of edges) {
+  const key = Math.floor((e[0] + e[3]) / 300) + ',' + Math.floor((e[2] + e[5]) / 300);
+  if (!cells.has(key)) continue;
+  (out[key] ||= []).push(e); count++;
 }
 fs.writeFileSync('data/photo-skirts.json', JSON.stringify(out) + '\n');
 console.log(JSON.stringify({ cells: Object.keys(out).length, count, shell, areas: good.size, metres: Math.round(metres), candidates: walls.length, dropped, bytes: fs.statSync('data/photo-skirts.json').size }));
